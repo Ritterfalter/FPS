@@ -248,6 +248,8 @@ export class Game {
       this.input.requestPointerLock();
       try { this.audio.resume(); } catch (_) {}
       this._dismissFocusOverlay();
+      // Auto-start Conquest mode
+      this.startMode('conquest');
     };
     btn.addEventListener('click', start);
     el.addEventListener('click', start);
