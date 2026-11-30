@@ -10,6 +10,7 @@ export class Camera {
     this.pitch = 0;    // vertical (around X), clamped [-89, 89]
     this.targetYaw = 0;
     this.targetPitch = 0;
+    this.position = new THREE.Vector3(0, 1.7, 0);
 
     this.recoilPitch = 0;
     this.recoilYaw = 0;

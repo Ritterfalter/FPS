@@ -178,7 +178,7 @@ export class Game {
     this.state = GAME_STATE.PLAYING;
     this.paused = false;
     this.input.requestPointerLock();
-    this.audio.resume();
+    try { this.audio.resume(); } catch (e) { /* will be resumed on focus click */ }
     this.ui.showDeathScreen(false);
     this.ui.showFocusOverlay(true);
     const goal = modeKey === 'conquest' ? 'Secure the city center' : modeKey === 'tdm' ? 'Eliminate the enemy team' : 'Training Ground';

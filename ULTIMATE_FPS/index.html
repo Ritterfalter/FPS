@@ -53514,6 +53514,7 @@ class Camera {
     this.pitch = 0;    // vertical (around X), clamped [-89, 89]
     this.targetYaw = 0;
     this.targetPitch = 0;
+    this.position = new THREE.Vector3(0, 1.7, 0);
 
     this.recoilPitch = 0;
     this.recoilYaw = 0;
@@ -58524,7 +58525,7 @@ class Game {
     this.state = GAME_STATE.PLAYING;
     this.paused = false;
     this.input.requestPointerLock();
-    this.audio.resume();
+    try { this.audio.resume(); } catch (e) { /* will be resumed on focus click */ }
     this.ui.showDeathScreen(false);
     this.ui.showFocusOverlay(true);
     const goal = modeKey === 'conquest' ? 'Secure the city center' : modeKey === 'tdm' ? 'Eliminate the enemy team' : 'Training Ground';
