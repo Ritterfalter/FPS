@@ -56691,8 +56691,97 @@ class UI {
       @keyframes slideIn { from { transform:translateX(-20px); opacity:0; } to { transform:translateX(0); opacity:1; } }
 
       /* Squad */
-      #squad { position:absolute; bottom:60px; left:40px; z-index:20; color:#0f0; font-size:15px; letter-spacing:2px; text-transform:uppercase; font-weight:800; text-shadow:0 2px 4px #000; }
-      #squad-list { font-size:12px; opacity:0.8; font-weight:600; }
+      .squad-hud {
+        position: absolute;
+        top: 35%;
+        left: 30px;
+        width: 215px;
+        padding: 10px 12px;
+        background: rgba(15, 19, 17, 0.34);
+        border-left: 2px solid rgba(205, 215, 198, 0.8);
+        color: #E1E5DA;
+        font-family: Arial, sans-serif;
+        backdrop-filter: blur(3px);
+        pointer-events: auto;
+      }
+      .squad-header {
+        display: flex;
+        justify-content: space-between;
+        padding-bottom: 10px;
+        margin-bottom: 5px;
+        border-bottom: 1px solid rgba(220,225,215,0.15);
+        font-size: 9px;
+        font-weight: bold;
+        letter-spacing: 1.2px;
+      }
+      .squad-header span:last-child {
+        color: rgba(220,225,215,0.5);
+      }
+      .squad-member {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 0;
+      }
+      .squad-avatar {
+        width: 29px;
+        height: 29px;
+        display: grid;
+        place-items: center;
+        background: rgba(220,225,215,0.12);
+        font-size: 11px;
+        font-weight: bold;
+      }
+      .squad-details {
+        flex: 1;
+        min-width: 0;
+      }
+      .squad-name-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 4px;
+      }
+      .squad-name {
+        font-size: 9px;
+        font-weight: bold;
+        letter-spacing: 0.8px;
+      }
+      .squad-state {
+        font-size: 8px;
+        color: #AEBBAA;
+      }
+      .squad-state.downed {
+        color: #D18A72;
+      }
+      .squad-health {
+        height: 3px;
+        margin-top: 5px;
+        background: rgba(220,225,215,0.16);
+      }
+      .squad-health-fill {
+        height: 100%;
+        background: #C8D1BC;
+        transition: width 250ms ease;
+      }
+      .squad-member.downed .squad-health-fill {
+        background: #BD715F;
+      }
+      .squad-percent {
+        font-size: 9px;
+        color: rgba(220,225,215,0.65);
+        width: 27px;
+        text-align: right;
+      }
+      .squad-footer {
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid rgba(220,225,215,0.15);
+        padding-top: 9px;
+        margin-top: 5px;
+        font-size: 8px;
+        letter-spacing: 0.7px;
+        color: rgba(220,225,215,0.55);
+      }
 
       /* Spectator / death */
       #death-screen { position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:40; display:none; flex-direction:column; align-items:center; justify-content:center; color:#fff; pointer-events:auto; text-align:center; font-size:24px; letter-spacing:3px; text-transform:uppercase; }
@@ -56800,11 +56889,22 @@ class UI {
     this.elements.killfeed.id = 'killfeed';
     this.container.appendChild(this.elements.killfeed);
 
-    // squad
-    this.elements.squad = document.createElement('div');
-    this.elements.squad.id = 'squad';
-    this.elements.squad.innerHTML = 'SQUAD ALPHA<br><span id="squad-list">You (Leader) · Bravo · Charlie · Delta</span>';
-    this.container.appendChild(this.elements.squad);
+    // squad HUD
+    this.elements.squadHud = document.createElement('div');
+    this.elements.squadHud.id = 'squad-hud';
+    this.elements.squadHud.className = 'squad-hud';
+    this.elements.squadHud.innerHTML = `
+      <div class="squad-header">
+        <span>SQUAD ALPHA</span>
+        <span id="squad-count">4/4</span>
+      </div>
+      <div id="squad-list"></div>
+      <div class="squad-footer">
+        <span>TACTICAL</span>
+        <span id="squad-order">HOLD POSITION</span>
+      </div>
+    `;
+    this.container.appendChild(this.elements.squadHud);
 
     // death screen
     this.elements.death = document.createElement('div');
@@ -57336,8 +57436,28 @@ class UI {
     this.elements.compass.style.display = open ? 'none' : '';
     this.elements.minimap.style.display = open ? 'none' : '';
     this.elements.capturePanel.style.display = open ? 'none' : '';
-    this.elements.squad.style.display = open ? 'none' : '';
+    this.elements.squadHud.style.display = open ? 'none' : '';
     this.elements.death.style.display = 'none';
+  }
+
+  _addSquadMember(container, name, state, pct, downed) {
+    const row = document.createElement('div');
+    row.className = 'squad-member' + (downed ? ' downed' : '');
+    const letter = name.charAt(0);
+    row.innerHTML = `
+      <div class="squad-avatar">${letter}</div>
+      <div class="squad-details">
+        <div class="squad-name-row">
+          <span class="squad-name">${name}</span>
+          <span class="squad-percent">${pct}%</span>
+        </div>
+        <div class="squad-health">
+          <div class="squad-health-fill" style="width:${pct}%"></div>
+        </div>
+      </div>
+      <span class="squad-state${downed ? ' downed' : ''}">${state}</span>
+    `;
+    container.appendChild(row);
   }
 
   /* ---------- per-frame HUD updates ---------- */
@@ -57404,6 +57524,25 @@ class UI {
     }
     const armorEl = document.getElementById('armor-value');
     if (armorEl) armorEl.textContent = 'ARM ' + arm;
+
+    // Squad HUD
+    const squadList = document.getElementById('squad-list');
+    const squadCount = document.getElementById('squad-count');
+    if (squadList && gameMode && gameMode.aiSystem) {
+      const friendlies = gameMode.aiSystem.getAI().filter(a => a.team === 'friendly' && !a.dead);
+      const total = friendlies.length + 1; // include player
+      if (squadCount) squadCount.textContent = total + '/4';
+      squadList.innerHTML = '';
+      // Player (leader) first
+      this._addSquadMember(squadList, 'YOU', 'LEADER', 100, false);
+      friendlies.forEach((ai, i) => {
+        const hp = Math.floor(ai.health);
+        const pct = Math.round((hp / ai.maxHealth) * 100);
+        const downed = ai.health <= 0;
+        const state = downed ? 'DOWNED' : (ai.state === 'attack' ? 'ENGAGED' : ai.state === 'retreat' ? 'RETREAT' : 'HOLD');
+        this._addSquadMember(squadList, 'F' + (i + 1), state, pct, downed);
+      });
+    }
 
     // Hit marker flash
     if (this.hitMarker > 0) {
