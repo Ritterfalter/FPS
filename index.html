@@ -1,32 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ULTIMATE FPS — Next-Generation Browser Shooter</title>
-  <style>
-    html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
-    #game-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; z-index: 1; }
-    #loading { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #0a0a0f; color: #e8e8e8; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 50; font-family: 'Segoe UI', sans-serif; text-transform: uppercase; letter-spacing: 2px; }
-    #loading .bar { width: 300px; height: 4px; background: #222; margin-top: 20px; border-radius: 2px; overflow: hidden; }
-    #loading .fill { width: 0%; height: 100%; background: #0f0; transition: width 0.2s; }
-    #loading p { margin-top: 16px; font-size: 13px; color: #888; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ULTIMATE FPS</title>
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+#game-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; z-index: 1; }
+#start-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(8, 12, 20, 0.9); z-index: 10000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: #e8e8e8; font-family: 'Rajdhani','Segoe UI',sans-serif;
+  text-transform: uppercase; cursor: pointer; pointer-events: auto;
+}
+</style>
 </head>
 <body>
-  <canvas id="game-canvas"></canvas>
+<canvas id="game-canvas"></canvas>
+<div id="start-overlay">
+  <div style="font-size:48px;font-weight:900;color:#ffcc00;margin-bottom:16px;text-shadow:0 0 40px rgba(255,204,0,0.4);">ULTIMATE FPS</div>
+  <div style="font-size:16px;color:#aaa;margin-bottom:32px;">Click to start</div>
+  <button id="start-btn" style="padding:14px 36px;font-size:18px;font-weight:800;letter-spacing:2px;background:rgba(40,50,70,0.85);color:#e8e8e8;border:1px solid #ffcc00;border-radius:4px;cursor:pointer;">CLICK TO START</button>
+  <div style="margin-top:30px;font-size:12px;color:#666;letter-spacing:1px;">WASD = Move  ·  Mouse = Look  ·  LMB = Fire  ·  R = Reload</div>
+</div>
+<script>
+// BUNDLED GAME - single file
 
-  <div id="loading">
-    <div>ULTIMATE FPS</div>
-    <div style="font-size:12px; color:#666; margin-top:8px;">Initializing engine...</div>
-    <div class="bar"><div id="load-fill" class="fill"></div></div>
-    <div id="load-text" class="p">Loading assets</div>
-  </div>
-
-  <script>
-// BUNDLED GAME - single file, works via file:// (no network imports)
-
-/* ===== src/lib/three.module.js (Three.js, IIFE) ===== */
+/* ===== Three.js (window.THREE, IIFE) ===== */
 (function(){
 /**
  * @license
@@ -53071,7 +53072,8 @@ if ( typeof window !== 'undefined' ) {
 
 }
 
-window.THREE = {  ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlendMode, AdditiveBlending, AgXToneMapping, AlphaFormat, AlwaysCompare, AlwaysDepth, AlwaysStencilFunc, AmbientLight, AnimationAction, AnimationClip, AnimationLoader, AnimationMixer, AnimationObjectGroup, AnimationUtils, ArcCurve, ArrayCamera, ArrowHelper, AttachedBindMode, Audio, AudioAnalyser, AudioContext, AudioListener, AudioLoader, AxesHelper, BackSide, BasicDepthPacking, BasicShadowMap, BatchedMesh, Bone, BooleanKeyframeTrack, Box2, Box3, Box3Helper, BoxGeometry, BoxHelper, BufferAttribute, BufferGeometry, BufferGeometryLoader, ByteType, Cache, Camera, CameraHelper, CanvasTexture, CapsuleGeometry, CatmullRomCurve3, CineonToneMapping, CircleGeometry, ClampToEdgeWrapping, Clock, Color, ColorKeyframeTrack, ColorManagement, CompressedArrayTexture, CompressedCubeTexture, CompressedTexture, CompressedTextureLoader, ConeGeometry, ConstantAlphaFactor, ConstantColorFactor, CubeCamera, CubeReflectionMapping, CubeRefractionMapping, CubeTexture, CubeTextureLoader, CubeUVReflectionMapping, CubicBezierCurve, CubicBezierCurve3, CubicInterpolant, CullFaceBack, CullFaceFront, CullFaceFrontBack, CullFaceNone, Curve, CurvePath, CustomBlending, CustomToneMapping, CylinderGeometry, Cylindrical, Data3DTexture, DataArrayTexture, DataTexture, DataTextureLoader, DataUtils, DecrementStencilOp, DecrementWrapStencilOp, DefaultLoadingManager, DepthFormat, DepthStencilFormat, DepthTexture, DetachedBindMode, DirectionalLight, DirectionalLightHelper, DiscreteInterpolant, DisplayP3ColorSpace, DodecahedronGeometry, DoubleSide, DstAlphaFactor, DstColorFactor, DynamicCopyUsage, DynamicDrawUsage, DynamicReadUsage, EdgesGeometry, EllipseCurve, EqualCompare, EqualDepth, EqualStencilFunc, EquirectangularReflectionMapping, EquirectangularRefractionMapping, Euler, EventDispatcher, ExtrudeGeometry, FileLoader, Float16BufferAttribute, Float32BufferAttribute, Float64BufferAttribute, FloatType, Fog, FogExp2, FramebufferTexture, FrontSide, Frustum, GLBufferAttribute, GLSL1, GLSL3, GreaterCompare, GreaterDepth, GreaterEqualCompare, GreaterEqualDepth, GreaterEqualStencilFunc, GreaterStencilFunc, GridHelper, Group, HalfFloatType, HemisphereLight, HemisphereLightHelper, IcosahedronGeometry, ImageBitmapLoader, ImageLoader, ImageUtils, IncrementStencilOp, IncrementWrapStencilOp, InstancedBufferAttribute, InstancedBufferGeometry, InstancedInterleavedBuffer, InstancedMesh, Int16BufferAttribute, Int32BufferAttribute, Int8BufferAttribute, IntType, InterleavedBuffer, InterleavedBufferAttribute, Interpolant, InterpolateDiscrete, InterpolateLinear, InterpolateSmooth, InvertStencilOp, KeepStencilOp, KeyframeTrack, LOD, LatheGeometry, Layers, LessCompare, LessDepth, LessEqualCompare, LessEqualDepth, LessEqualStencilFunc, LessStencilFunc, Light, LightProbe, Line, Line3, LineBasicMaterial, LineCurve, LineCurve3, LineDashedMaterial, LineLoop, LineSegments, LinearDisplayP3ColorSpace, LinearEncoding, LinearFilter, LinearInterpolant, LinearMipMapLinearFilter, LinearMipMapNearestFilter, LinearMipmapLinearFilter, LinearMipmapNearestFilter, LinearSRGBColorSpace, LinearToneMapping, LinearTransfer, Loader, LoaderUtils, LoadingManager, LoopOnce, LoopPingPong, LoopRepeat, LuminanceAlphaFormat, LuminanceFormat, MOUSE, Material, MaterialLoader, MathUtils, Matrix3, Matrix4, MaxEquation, Mesh, MeshBasicMaterial, MeshDepthMaterial, MeshDistanceMaterial, MeshLambertMaterial, MeshMatcapMaterial, MeshNormalMaterial, MeshPhongMaterial, MeshPhysicalMaterial, MeshStandardMaterial, MeshToonMaterial, MinEquation, MirroredRepeatWrapping, MixOperation, MultiplyBlending, MultiplyOperation, NearestFilter, NearestMipMapLinearFilter, NearestMipMapNearestFilter, NearestMipmapLinearFilter, NearestMipmapNearestFilter, NeverCompare, NeverDepth, NeverStencilFunc, NoBlending, NoColorSpace, NoToneMapping, NormalAnimationBlendMode, NormalBlending, NotEqualCompare, NotEqualDepth, NotEqualStencilFunc, NumberKeyframeTrack, Object3D, ObjectLoader, ObjectSpaceNormalMap, OctahedronGeometry, OneFactor, OneMinusConstantAlphaFactor, OneMinusConstantColorFactor, OneMinusDstAlphaFactor, OneMinusDstColorFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, OrthographicCamera, P3Primaries, PCFShadowMap, PCFSoftShadowMap, PMREMGenerator, Path, PerspectiveCamera, Plane, PlaneGeometry, PlaneHelper, PointLight, PointLightHelper, Points, PointsMaterial, PolarGridHelper, PolyhedronGeometry, PositionalAudio, PropertyBinding, PropertyMixer, QuadraticBezierCurve, QuadraticBezierCurve3, Quaternion, QuaternionKeyframeTrack, QuaternionLinearInterpolant, RED_GREEN_RGTC2_Format, RED_RGTC1_Format, REVISION, RGBADepthPacking, RGBAFormat, RGBAIntegerFormat, RGBA_ASTC_10x10_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_BPTC_Format, RGBA_ETC2_EAC_Format, RGBA_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGB_PVRTC_2BPPV1_Format, RGB_PVRTC_4BPPV1_Format, RGB_S3TC_DXT1_Format, RGFormat, RGIntegerFormat, RawShaderMaterial, Ray, Raycaster, Rec709Primaries, RectAreaLight, RedFormat, RedIntegerFormat, ReinhardToneMapping, RenderTarget, RepeatWrapping, ReplaceStencilOp, ReverseSubtractEquation, RingGeometry, SIGNED_RED_GREEN_RGTC2_Format, SIGNED_RED_RGTC1_Format, SRGBColorSpace, SRGBTransfer, Scene, ShaderChunk, ShaderLib, ShaderMaterial, ShadowMaterial, Shape, ShapeGeometry, ShapePath, ShapeUtils, ShortType, Skeleton, SkeletonHelper, SkinnedMesh, Source, Sphere, SphereGeometry, Spherical, SphericalHarmonics3, SplineCurve, SpotLight, SpotLightHelper, Sprite, SpriteMaterial, SrcAlphaFactor, SrcAlphaSaturateFactor, SrcColorFactor, StaticCopyUsage, StaticDrawUsage, StaticReadUsage, StereoCamera, StreamCopyUsage, StreamDrawUsage, StreamReadUsage, StringKeyframeTrack, SubtractEquation, SubtractiveBlending, TOUCH, TangentSpaceNormalMap, TetrahedronGeometry, Texture, TextureLoader, TorusGeometry, TorusKnotGeometry, Triangle, TriangleFanDrawMode, TriangleStripDrawMode, TrianglesDrawMode, TubeGeometry, TwoPassDoubleSide, UVMapping, Uint16BufferAttribute, Uint32BufferAttribute, Uint8BufferAttribute, Uint8ClampedBufferAttribute, Uniform, UniformsGroup, UniformsLib, UniformsUtils, UnsignedByteType, UnsignedInt248Type, UnsignedIntType, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedShortType, VSMShadowMap, Vector2, Vector3, Vector4, VectorKeyframeTrack, VideoTexture, WebGL1Renderer, WebGL3DRenderTarget, WebGLArrayRenderTarget, WebGLCoordinateSystem, WebGLCubeRenderTarget, WebGLMultipleRenderTargets, WebGLRenderTarget, WebGLRenderer, WebGLUtils, WebGPUCoordinateSystem, WireframeGeometry, WrapAroundEnding, ZeroCurvatureEnding, ZeroFactor, ZeroSlopeEnding, ZeroStencilOp, _SRGBAFormat, createCanvasElement, sRGBEncoding  };
+window.THREE = { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlendMode, AdditiveBlending, AgXToneMapping, AlphaFormat, AlwaysCompare, AlwaysDepth, AlwaysStencilFunc, AmbientLight, AnimationAction, AnimationClip, AnimationLoader, AnimationMixer, AnimationObjectGroup, AnimationUtils, ArcCurve, ArrayCamera, ArrowHelper, AttachedBindMode, Audio, AudioAnalyser, AudioContext, AudioListener, AudioLoader, AxesHelper, BackSide, BasicDepthPacking, BasicShadowMap, BatchedMesh, Bone, BooleanKeyframeTrack, Box2, Box3, Box3Helper, BoxGeometry, BoxHelper, BufferAttribute, BufferGeometry, BufferGeometryLoader, ByteType, Cache, Camera, CameraHelper, CanvasTexture, CapsuleGeometry, CatmullRomCurve3, CineonToneMapping, CircleGeometry, ClampToEdgeWrapping, Clock, Color, ColorKeyframeTrack, ColorManagement, CompressedArrayTexture, CompressedCubeTexture, CompressedTexture, CompressedTextureLoader, ConeGeometry, ConstantAlphaFactor, ConstantColorFactor, CubeCamera, CubeReflectionMapping, CubeRefractionMapping, CubeTexture, CubeTextureLoader, CubeUVReflectionMapping, CubicBezierCurve, CubicBezierCurve3, CubicInterpolant, CullFaceBack, CullFaceFront, CullFaceFrontBack, CullFaceNone, Curve, CurvePath, CustomBlending, CustomToneMapping, CylinderGeometry, Cylindrical, Data3DTexture, DataArrayTexture, DataTexture, DataTextureLoader, DataUtils, DecrementStencilOp, DecrementWrapStencilOp, DefaultLoadingManager, DepthFormat, DepthStencilFormat, DepthTexture, DetachedBindMode, DirectionalLight, DirectionalLightHelper, DiscreteInterpolant, DisplayP3ColorSpace, DodecahedronGeometry, DoubleSide, DstAlphaFactor, DstColorFactor, DynamicCopyUsage, DynamicDrawUsage, DynamicReadUsage, EdgesGeometry, EllipseCurve, EqualCompare, EqualDepth, EqualStencilFunc, EquirectangularReflectionMapping, EquirectangularRefractionMapping, Euler, EventDispatcher, ExtrudeGeometry, FileLoader, Float16BufferAttribute, Float32BufferAttribute, Float64BufferAttribute, FloatType, Fog, FogExp2, FramebufferTexture, FrontSide, Frustum, GLBufferAttribute, GLSL1, GLSL3, GreaterCompare, GreaterDepth, GreaterEqualCompare, GreaterEqualDepth, GreaterEqualStencilFunc, GreaterStencilFunc, GridHelper, Group, HalfFloatType, HemisphereLight, HemisphereLightHelper, IcosahedronGeometry, ImageBitmapLoader, ImageLoader, ImageUtils, IncrementStencilOp, IncrementWrapStencilOp, InstancedBufferAttribute, InstancedBufferGeometry, InstancedInterleavedBuffer, InstancedMesh, Int16BufferAttribute, Int32BufferAttribute, Int8BufferAttribute, IntType, InterleavedBuffer, InterleavedBufferAttribute, Interpolant, InterpolateDiscrete, InterpolateLinear, InterpolateSmooth, InvertStencilOp, KeepStencilOp, KeyframeTrack, LOD, LatheGeometry, Layers, LessCompare, LessDepth, LessEqualCompare, LessEqualDepth, LessEqualStencilFunc, LessStencilFunc, Light, LightProbe, Line, Line3, LineBasicMaterial, LineCurve, LineCurve3, LineDashedMaterial, LineLoop, LineSegments, LinearDisplayP3ColorSpace, LinearEncoding, LinearFilter, LinearInterpolant, LinearMipMapLinearFilter, LinearMipMapNearestFilter, LinearMipmapLinearFilter, LinearMipmapNearestFilter, LinearSRGBColorSpace, LinearToneMapping, LinearTransfer, Loader, LoaderUtils, LoadingManager, LoopOnce, LoopPingPong, LoopRepeat, LuminanceAlphaFormat, LuminanceFormat, MOUSE, Material, MaterialLoader, MathUtils, Matrix3, Matrix4, MaxEquation, Mesh, MeshBasicMaterial, MeshDepthMaterial, MeshDistanceMaterial, MeshLambertMaterial, MeshMatcapMaterial, MeshNormalMaterial, MeshPhongMaterial, MeshPhysicalMaterial, MeshStandardMaterial, MeshToonMaterial, MinEquation, MirroredRepeatWrapping, MixOperation, MultiplyBlending, MultiplyOperation, NearestFilter, NearestMipMapLinearFilter, NearestMipMapNearestFilter, NearestMipmapLinearFilter, NearestMipmapNearestFilter, NeverCompare, NeverDepth, NeverStencilFunc, NoBlending, NoColorSpace, NoToneMapping, NormalAnimationBlendMode, NormalBlending, NotEqualCompare, NotEqualDepth, NotEqualStencilFunc, NumberKeyframeTrack, Object3D, ObjectLoader, ObjectSpaceNormalMap, OctahedronGeometry, OneFactor, OneMinusConstantAlphaFactor, OneMinusConstantColorFactor, OneMinusDstAlphaFactor, OneMinusDstColorFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, OrthographicCamera, P3Primaries, PCFShadowMap, PCFSoftShadowMap, PMREMGenerator, Path, PerspectiveCamera, Plane, PlaneGeometry, PlaneHelper, PointLight, PointLightHelper, Points, PointsMaterial, PolarGridHelper, PolyhedronGeometry, PositionalAudio, PropertyBinding, PropertyMixer, QuadraticBezierCurve, QuadraticBezierCurve3, Quaternion, QuaternionKeyframeTrack, QuaternionLinearInterpolant, RED_GREEN_RGTC2_Format, RED_RGTC1_Format, REVISION, RGBADepthPacking, RGBAFormat, RGBAIntegerFormat, RGBA_ASTC_10x10_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_BPTC_Format, RGBA_ETC2_EAC_Format, RGBA_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGB_PVRTC_2BPPV1_Format, RGB_PVRTC_4BPPV1_Format, RGB_S3TC_DXT1_Format, RGFormat, RGIntegerFormat, RawShaderMaterial, Ray, Raycaster, Rec709Primaries, RectAreaLight, RedFormat, RedIntegerFormat, ReinhardToneMapping, RenderTarget, RepeatWrapping, ReplaceStencilOp, ReverseSubtractEquation, RingGeometry, SIGNED_RED_GREEN_RGTC2_Format, SIGNED_RED_RGTC1_Format, SRGBColorSpace, SRGBTransfer, Scene, ShaderChunk, ShaderLib, ShaderMaterial, ShadowMaterial, Shape, ShapeGeometry, ShapePath, ShapeUtils, ShortType, Skeleton, SkeletonHelper, SkinnedMesh, Source, Sphere, SphereGeometry, Spherical, SphericalHarmonics3, SplineCurve, SpotLight, SpotLightHelper, Sprite, SpriteMaterial, SrcAlphaFactor, SrcAlphaSaturateFactor, SrcColorFactor, StaticCopyUsage, StaticDrawUsage, StaticReadUsage, StereoCamera, StreamCopyUsage, StreamDrawUsage, StreamReadUsage, StringKeyframeTrack, SubtractEquation, SubtractiveBlending, TOUCH, TangentSpaceNormalMap, TetrahedronGeometry, Texture, TextureLoader, TorusGeometry, TorusKnotGeometry, Triangle, TriangleFanDrawMode, TriangleStripDrawMode, TrianglesDrawMode, TubeGeometry, TwoPassDoubleSide, UVMapping, Uint16BufferAttribute, Uint32BufferAttribute, Uint8BufferAttribute, Uint8ClampedBufferAttribute, Uniform, UniformsGroup, UniformsLib, UniformsUtils, UnsignedByteType, UnsignedInt248Type, UnsignedIntType, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedShortType, VSMShadowMap, Vector2, Vector3, Vector4, VectorKeyframeTrack, VideoTexture, WebGL1Renderer, WebGL3DRenderTarget, WebGLArrayRenderTarget, WebGLCoordinateSystem, WebGLCubeRenderTarget, WebGLMultipleRenderTargets, WebGLRenderTarget, WebGLRenderer, WebGLUtils, WebGPUCoordinateSystem, WireframeGeometry, WrapAroundEnding, ZeroCurvatureEnding, ZeroFactor, ZeroSlopeEnding, ZeroStencilOp, _SRGBAFormat, createCanvasElement, sRGBEncoding };
+
 })();
 
 /* ===== src/engine/Renderer.js ===== */
@@ -53083,21 +53085,21 @@ window.THREE = {  ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnim
 class Renderer {
   constructor(canvas) {
     this.canvas = canvas;
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    this.renderer = new window.THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.setSize(window.innerWidth, window.innerHeight);
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = window.THREE.PCFSoftShadowMap;
 
-    this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(0x5a8fb8); // sky
-    this.scene.fog = new THREE.FogExp2(0x5a8fb8, 0.007);
+    this.scene = new window.THREE.Scene();
+    this.scene.background = new window.THREE.Color(0x5a8fb8); // sky
+    this.scene.fog = new window.THREE.FogExp2(0x5a8fb8, 0.007);
 
     // Lights — without them MeshStandardMaterial renders black
-    const ambient = new THREE.AmbientLight(0xffffff, 0.5);
+    const ambient = new window.THREE.AmbientLight(0xffffff, 0.5);
     this.scene.add(ambient);
 
-    const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+    const dirLight = new window.THREE.DirectionalLight(0xffffff, 0.9);
     dirLight.position.set(50, 80, 40);
     dirLight.castShadow = true;
     dirLight.shadow.mapSize.width = 2048;
@@ -53111,12 +53113,12 @@ class Renderer {
     this.scene.add(dirLight);
 
     // Fill light from opposite side for softer shadows
-    const fill = new THREE.DirectionalLight(0xffffff, 0.35);
+    const fill = new window.THREE.DirectionalLight(0xffffff, 0.35);
     fill.position.set(-40, 30, -60);
     this.scene.add(fill);
 
     // Perspective camera (FPS)
-    this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    this.camera = new window.THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     this.camera.position.set(0, 1.7, 0);
 
     this._resizeHandler = () => this.onResize();
@@ -53140,13 +53142,13 @@ class Renderer {
 
   setClearColor(color) {
     this.renderer.setColorSpace ? this.renderer.setColorSpace('srgb') : null;
-    this.scene.background = new THREE.Color(color);
-    if (this.scene.fog) this.scene.fog.color = new THREE.Color(color);
+    this.scene.background = new window.THREE.Color(color);
+    if (this.scene.fog) this.scene.fog.color = new window.THREE.Color(color);
   }
 
   setFog(density, color) {
     if (this.scene.fog) {
-      this.scene.fog.color = new THREE.Color(color || 0x5a8fb8);
+      this.scene.fog.color = new window.THREE.Color(color || 0x5a8fb8);
       this.scene.fog.density = density;
     }
   }
@@ -53481,8 +53483,8 @@ class Audio {
     const l = this.ctx.listener;
     l.setPosition(position.x, position.y, position.z);
     if (l.forwardX) {
-      const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(quaternion);
-      const up = new THREE.Vector3(0, 1, 0);
+      const forward = new window.THREE.Vector3(0, 0, -1).applyQuaternion(quaternion);
+      const up = new window.THREE.Vector3(0, 1, 0);
       l.setOrientation(
         forward.x, forward.y, forward.z,
         up.x, up.y, up.z
@@ -53514,7 +53516,7 @@ class Camera {
     this.pitch = 0;    // vertical (around X), clamped [-89, 89]
     this.targetYaw = 0;
     this.targetPitch = 0;
-    this.position = new THREE.Vector3(0, 1.7, 0);
+    this.position = new window.THREE.Vector3(0, 1.7, 0);
 
     this.recoilPitch = 0;
     this.recoilYaw = 0;
@@ -53546,8 +53548,8 @@ class Camera {
     this.recoilYaw *= Math.exp(-this.recoilDecay * dt);
 
     // Smoothly interpolate toward target look
-    this.yaw = THREE.MathUtils.lerp(this.yaw, this.targetYaw, 1 - Math.exp(-20 * dt));
-    this.pitch = THREE.MathUtils.lerp(this.pitch, this.targetPitch, 1 - Math.exp(-20 * dt));
+    this.yaw = window.THREE.MathUtils.lerp(this.yaw, this.targetYaw, 1 - Math.exp(-20 * dt));
+    this.pitch = window.THREE.MathUtils.lerp(this.pitch, this.targetPitch, 1 - Math.exp(-20 * dt));
 
     // Sway (breathing/movement) - time based
     this.swayTime += dt;
@@ -53556,25 +53558,25 @@ class Camera {
 
     // FOV for aiming
     const targetFov = this.aiming ? this.aimFov : this.fov;
-    this.fov = THREE.MathUtils.lerp(this.fov, targetFov, 1 - Math.exp(-this.aimLerpSpeed * dt));
+    this.fov = window.THREE.MathUtils.lerp(this.fov, targetFov, 1 - Math.exp(-this.aimLerpSpeed * dt));
 
     return { swayX, swayY };
   }
 
   getViewQuaternion() {
-    const q = new THREE.Quaternion();
-    q.setFromEuler(new THREE.Euler(this.pitch + this.recoilPitch, this.yaw + this.recoilYaw, 0, 'YXZ'));
+    const q = new window.THREE.Quaternion();
+    q.setFromEuler(new window.THREE.Euler(this.pitch + this.recoilPitch, this.yaw + this.recoilYaw, 0, 'YXZ'));
     return q;
   }
 
   getForward() {
-    const forward = new THREE.Vector3(0, 0, -1);
+    const forward = new window.THREE.Vector3(0, 0, -1);
     forward.applyQuaternion(this.getViewQuaternion());
     return forward;
   }
 
   getRight() {
-    const right = new THREE.Vector3(1, 0, 0);
+    const right = new window.THREE.Vector3(1, 0, 0);
     right.applyQuaternion(this.getViewQuaternion());
     return right;
   }
@@ -53614,10 +53616,10 @@ class Movement {
     this.proneHeight = 0.5;
 
     // State
-    this.velocity = new THREE.Vector3();
-    this.position = new THREE.Vector3(0, 1.7, 0);
+    this.velocity = new window.THREE.Vector3();
+    this.position = new window.THREE.Vector3(0, 1.7, 0);
     this.grounded = false;
-    this.groundNormal = new THREE.Vector3(0, 1, 0);
+    this.groundNormal = new window.THREE.Vector3(0, 1, 0);
     this.wasGrounded = false;
     this.justJumped = false;
 
@@ -53628,12 +53630,12 @@ class Movement {
     this.tactical = false;
     this.sliding = false;
     this.slideTimer = 0;
-    this.slideDirection = new THREE.Vector3();
+    this.slideDirection = new window.THREE.Vector3();
 
     this.stepOffset = 0.35;
 
     // Input movement vector (world space)
-    this.move = new THREE.Vector3();
+    this.move = new window.THREE.Vector3();
   }
 
   // Call each frame with input + dt
@@ -53742,7 +53744,7 @@ class Movement {
 
     // Movement acceleration
     const wishSpeed = targetSpeed;
-    const wishVel = new THREE.Vector3().copy(this.move).multiplyScalar(wishSpeed);
+    const wishVel = new window.THREE.Vector3().copy(this.move).multiplyScalar(wishSpeed);
 
     // Friction when grounded
     if (this.grounded) {
@@ -53774,7 +53776,7 @@ class Movement {
     this._move(dt, height);
 
     // Update player height/eye level smoothly
-    this.player.eyeHeight = THREE.MathUtils.lerp(this.player.eyeHeight || this.height * 0.88,
+    this.player.eyeHeight = window.THREE.MathUtils.lerp(this.player.eyeHeight || this.height * 0.88,
       height * 0.88, 1 - Math.exp(-10 * dt));
   }
 
@@ -53789,8 +53791,8 @@ class Movement {
     // Try X
     let moveX = this.velocity.x * dt;
     if (moveX !== 0) {
-      const testBox = { min: new THREE.Vector3(nextX - halfR, this.position.y, this.position.z - halfR),
-                        max: new THREE.Vector3(nextX + halfR, this.position.y + height, this.position.z + halfR) };
+      const testBox = { min: new window.THREE.Vector3(nextX - halfR, this.position.y, this.position.z - halfR),
+                        max: new window.THREE.Vector3(nextX + halfR, this.position.y + height, this.position.z + halfR) };
       if (!this._boxCollides(testBox, colliders)) {
         this.position.x = nextX;
       } else {
@@ -53801,8 +53803,8 @@ class Movement {
     // Try Z
     let moveZ = this.velocity.z * dt;
     if (moveZ !== 0) {
-      const testBox = { min: new THREE.Vector3(this.position.x - halfR, this.position.y, nextZ - halfR),
-                        max: new THREE.Vector3(this.position.x + halfR, this.position.y + height, nextZ + halfR) };
+      const testBox = { min: new window.THREE.Vector3(this.position.x - halfR, this.position.y, nextZ - halfR),
+                        max: new window.THREE.Vector3(this.position.x + halfR, this.position.y + height, nextZ + halfR) };
       if (!this._boxCollides(testBox, colliders)) {
         this.position.z = nextZ;
       } else {
@@ -53856,7 +53858,7 @@ class Movement {
         if (top < startY && startY - top <= maxFall) {
           const t = startY - top; // distance down to ground
           if (!best || t < best.t) {
-            best = { t, top, normal: new THREE.Vector3(0, 1, 0) };
+            best = { t, top, normal: new window.THREE.Vector3(0, 1, 0) };
           }
         }
       }
@@ -53881,15 +53883,15 @@ class MuzzleFlash {
   }
 
   init(scene) {
-    const geom = new THREE.ConeGeometry(0.04, 0.12, 8);
+    const geom = new window.THREE.ConeGeometry(0.04, 0.12, 8);
     geom.translate(0, 0.06, 0);
-    const mat = new THREE.MeshBasicMaterial({ color: 0xffffaa, transparent: true, opacity: 0.9 });
-    this.mesh = new THREE.Mesh(geom, mat);
+    const mat = new window.THREE.MeshBasicMaterial({ color: 0xffffaa, transparent: true, opacity: 0.9 });
+    this.mesh = new window.THREE.Mesh(geom, mat);
     this.mesh.visible = false;
     this.mesh.frustumCulled = false;
     scene.add(this.mesh);
 
-    this.light = new THREE.PointLight(0xffffaa, 4, 6);
+    this.light = new window.THREE.PointLight(0xffffaa, 4, 6);
     this.light.visible = false;
     scene.add(this.light);
   }
@@ -53983,17 +53985,17 @@ class Weapon {
     this.model.visible = false;
 
     // Muzzle attachment point (in model local space, world updated)
-    this.muzzleWorld = new THREE.Vector3();
+    this.muzzleWorld = new window.THREE.Vector3();
 
     // Recoil / spread state
     this.recoilPitch = 0;
     this.recoilYaw = 0;
     this.spread = 0;
-    this.recoilVisual = new THREE.Euler(0, 0, 0);
+    this.recoilVisual = new window.THREE.Euler(0, 0, 0);
 
     // Animation offsets (local to model)
-    this.offset = new THREE.Vector3(0.4, -0.25, -0.6); // hip position
-    this.rotation = new THREE.Euler(0, 0, 0);
+    this.offset = new window.THREE.Vector3(0.4, -0.25, -0.6); // hip position
+    this.rotation = new window.THREE.Euler(0, 0, 0);
     this.bobTime = 0;
 
     // Tracers & effects
@@ -54043,12 +54045,12 @@ class Weapon {
     // Aim progress
     const targetAim = this.aiming ? 1 : 0;
     const speed = this.def.adsSpeed * dt;
-    this.aimProgress = THREE.MathUtils.lerp(this.aimProgress, targetAim, speed);
+    this.aimProgress = window.THREE.MathUtils.lerp(this.aimProgress, targetAim, speed);
     if (Math.abs(this.aimProgress - targetAim) < 0.001) this.aimProgress = targetAim;
 
     // Recoil decay
-    this.recoilPitch = THREE.MathUtils.lerp(this.recoilPitch, 0, 1 - Math.exp(-this.def.recoilRecovery * dt));
-    this.recoilYaw = THREE.MathUtils.lerp(this.recoilYaw, 0, 1 - Math.exp(-this.def.recoilRecovery * dt));
+    this.recoilPitch = window.THREE.MathUtils.lerp(this.recoilPitch, 0, 1 - Math.exp(-this.def.recoilRecovery * dt));
+    this.recoilYaw = window.THREE.MathUtils.lerp(this.recoilYaw, 0, 1 - Math.exp(-this.def.recoilRecovery * dt));
     this.spread = Math.max(0, this.spread - this.def.spreadDecay * dt);
 
     // Bobbing while moving
@@ -54057,7 +54059,7 @@ class Weapon {
     if (moving && this.aimProgress < 0.5) {
       this.bobTime += dt * 8 * speedMult;
     } else {
-      this.bobTime = THREE.MathUtils.lerp(this.bobTime, 0, 1 - Math.exp(-10 * dt));
+      this.bobTime = window.THREE.MathUtils.lerp(this.bobTime, 0, 1 - Math.exp(-10 * dt));
     }
 
     // Compute model transform
@@ -54084,7 +54086,7 @@ class Weapon {
 
     // Position: blend hip -> aim (center of view)
     const hipPos = this.offset.clone();
-    const aimPos = new THREE.Vector3(0, -0.05, -0.35); // centered in view
+    const aimPos = new window.THREE.Vector3(0, -0.05, -0.35); // centered in view
     const pos = hipPos.clone().lerp(aimPos, aim);
 
     // Bobbing
@@ -54099,7 +54101,7 @@ class Weapon {
     m.position.copy(pos);
 
     // Rotation
-    const rot = new THREE.Euler();
+    const rot = new window.THREE.Euler();
     // Base idle angle
     rot.x = -0.2 + this.recoilPitch * 1.5;
     rot.y = this.recoilYaw * 1.0 + (aim > 0.5 ? 0 : Math.sin(this.recoilYaw) * 0.1);
@@ -54116,7 +54118,7 @@ class Weapon {
 
     // Update muzzle world position
     m.updateMatrixWorld();
-    const muzzleLocal = new THREE.Vector3(0, 0.05, 0.18); // tip of barrel approx
+    const muzzleLocal = new window.THREE.Vector3(0, 0.05, 0.18); // tip of barrel approx
     this.muzzleWorld.copy(muzzleLocal).applyMatrix4(m.matrixWorld);
   }
 
@@ -54168,7 +54170,7 @@ class Weapon {
     // Tracer + hitscan
     const forward = camera.getForward();
     const right = camera.getRight();
-    const up = new THREE.Vector3(0, 1, 0);
+    const up = new window.THREE.Vector3(0, 1, 0);
 
     const spread = this.accuracy + this.spread;
     const hipMult = this.aiming ? this.def.adsSpreadMultiplier : this.def.hipSpreadMultiplier;
@@ -54194,7 +54196,7 @@ class Weapon {
   _spreadDirection(forward, right, up, spread) {
     const r1 = Math.random() * Math.PI * 2;
     const r2 = Math.sqrt(Math.random());
-    const offset = new THREE.Vector3(
+    const offset = new window.THREE.Vector3(
       Math.cos(r1) * r2 * spread,
       Math.sin(r1) * r2 * spread,
       0
@@ -54276,7 +54278,7 @@ class Weapon {
     this._ownerPos = pos;
   }
   _ownerPosition() {
-    return this._ownerPos || new THREE.Vector3(0, 1.6, 0);
+    return this._ownerPos || new window.THREE.Vector3(0, 1.6, 0);
   }
 
   // Render: return list of meshes to add to scene (caller manages)
@@ -54299,23 +54301,23 @@ class Weapon {
 /* ---------- Model builders (primitive-based gun models) ---------- */
 
 function buildWeaponModel(type) {
-  const group = new THREE.Group();
+  const group = new window.THREE.Group();
   const dark = 0x2a2a2a;
   const metal = 0x4a4a4a;
   const black = 0x111111;
-  const matBody = new THREE.MeshStandardMaterial({ color: dark, roughness: 0.6, metalness: 0.4 });
-  const matMetal = new THREE.MeshStandardMaterial({ color: metal, roughness: 0.3, metalness: 0.8 });
-  const matBlack = new THREE.MeshStandardMaterial({ color: black, roughness: 0.5, metalness: 0.2 });
+  const matBody = new window.THREE.MeshStandardMaterial({ color: dark, roughness: 0.6, metalness: 0.4 });
+  const matMetal = new window.THREE.MeshStandardMaterial({ color: metal, roughness: 0.3, metalness: 0.8 });
+  const matBlack = new window.THREE.MeshStandardMaterial({ color: black, roughness: 0.5, metalness: 0.2 });
 
   const box = (w, h, d, mat, x, y, z, rx, ry, rz) => {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    const m = new window.THREE.Mesh(new window.THREE.BoxGeometry(w, h, d), mat);
     m.position.set(x, y, z);
     m.rotation.set(rx, ry, rz);
     group.add(m);
     return m;
   };
   const cyl = (r, h, mat, x, y, z, rx, ry, rz) => {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 12), mat);
+    const m = new window.THREE.Mesh(new window.THREE.CylinderGeometry(r, r, h, 12), mat);
     m.position.set(x, y, z);
     m.rotation.set(rx, ry, rz);
     group.add(m);
@@ -54415,7 +54417,7 @@ class Player {
 
     // Camera mount height
     this.eyeHeight = 1.65;
-    this.cameraOffset = new THREE.Vector3(0, this.eyeHeight, 0);
+    this.cameraOffset = new window.THREE.Vector3(0, this.eyeHeight, 0);
 
     // Weapons
     this.weapons = [];
@@ -54552,7 +54554,7 @@ class Player {
     this.armor = 0;
     this.invulnerable = 2.0;
     this.respawnTimer = 0;
-    this.position.copy(position || new THREE.Vector3(0, 2, 0));
+    this.position.copy(position || new window.THREE.Vector3(0, 2, 0));
     this.velocity.set(0, 0, 0);
     this.camera.yaw = 0;
     this.camera.pitch = 0;
@@ -54574,7 +54576,7 @@ class Player {
     this.movement.update(dt, input, this.camera);
 
     // Sync camera position to player eye
-    this.camera.position = new THREE.Vector3(this.position.x, this.position.y + this.eyeHeight, this.position.z);
+    this.camera.position = new window.THREE.Vector3(this.position.x, this.position.y + this.eyeHeight, this.position.z);
 
     // Weapon update
     if (this.activeWeapon) {
@@ -54700,7 +54702,7 @@ const Utils = {
       }
     }
 
-    const tex = new THREE.CanvasTexture(canvas);
+    const tex = new window.THREE.CanvasTexture(canvas);
     tex.needsUpdate = true;
     return tex;
   },
@@ -54738,9 +54740,9 @@ const Utils = {
       ctx.fill();
     }
 
-    const tex = new THREE.CanvasTexture(canvas);
-    tex.wrapS = THREE.RepeatWrapping;
-    tex.wrapT = THREE.RepeatWrapping;
+    const tex = new window.THREE.CanvasTexture(canvas);
+    tex.wrapS = window.THREE.RepeatWrapping;
+    tex.wrapT = window.THREE.RepeatWrapping;
     tex.needsUpdate = true;
     return tex;
   },
@@ -54765,9 +54767,9 @@ const Utils = {
       ctx.fill();
     }
 
-    const tex = new THREE.CanvasTexture(canvas);
-    tex.wrapS = THREE.RepeatWrapping;
-    tex.wrapT = THREE.RepeatWrapping;
+    const tex = new window.THREE.CanvasTexture(canvas);
+    tex.wrapS = window.THREE.RepeatWrapping;
+    tex.wrapT = window.THREE.RepeatWrapping;
     tex.needsUpdate = true;
     return tex;
   },
@@ -54795,7 +54797,7 @@ const Utils = {
       ctx.stroke();
     }
 
-    const tex = new THREE.CanvasTexture(canvas);
+    const tex = new window.THREE.CanvasTexture(canvas);
     tex.needsUpdate = true;
     return tex;
   },
@@ -54820,14 +54822,14 @@ const Utils = {
       ctx.stroke();
     }
 
-    const tex = new THREE.CanvasTexture(canvas);
+    const tex = new window.THREE.CanvasTexture(canvas);
     tex.needsUpdate = true;
     return tex;
   },
 
   // Build an AABB {min, max} from a Three.js Object3D
   getAABB(obj) {
-    const box = new THREE.Box3().setFromObject(obj);
+    const box = new window.THREE.Box3().setFromObject(obj);
     return { min: box.min.clone(), max: box.max.clone() };
   },
 
@@ -54843,7 +54845,7 @@ const Utils = {
   // Ray vs AABB intersection (returns distance or null)
   rayAABB(origin, dir, box) {
     let tmin = -Infinity, tmax = Infinity;
-    const invDir = new THREE.Vector3(
+    const invDir = new window.THREE.Vector3(
       dir.x !== 0 ? 1 / dir.x : Infinity,
       dir.y !== 0 ? 1 / dir.y : Infinity,
       dir.z !== 0 ? 1 / dir.z : Infinity
@@ -54878,7 +54880,7 @@ class World {
     this.scene = scene;
     this.audio = audio;
 
-    this.mapGroup = null; // THREE.Group containing the map
+    this.mapGroup = null; // window.THREE.Group containing the map
     this.colliders = [];  // AABB list
     this.captureZones = []; // {id, name, position, radius, team, progress}
     this.spawnPoints = { teamA: [], teamB: [], center: null };
@@ -54909,7 +54911,7 @@ class World {
     // Build AABBs for destructibles that lack them
     this.destructibles.forEach(d => {
       if (!d.aabb && d.mesh) {
-        const box = new THREE.Box3().setFromObject(d.mesh);
+        const box = new window.THREE.Box3().setFromObject(d.mesh);
         d.aabb = { min: box.min.clone(), max: box.max.clone() };
       }
     });
@@ -54962,7 +54964,7 @@ class World {
       const t = Utils.rayAABB(origin, direction, { min: c.min, max: c.max });
       if (t !== null && t > 0 && t < bestDist) {
         bestDist = t;
-        best = { point: origin.clone().addScaledVector(direction, t), normal: new THREE.Vector3(0,1,0), distance: t, materialType: c.type || 'concrete' };
+        best = { point: origin.clone().addScaledVector(direction, t), normal: new window.THREE.Vector3(0,1,0), distance: t, materialType: c.type || 'concrete' };
         // approximate normal based on largest axis of penetration (simple)
         best.normal = this._aabbNormal(origin, direction, c, t);
       }
@@ -54971,8 +54973,8 @@ class World {
     // vs entities (player & AI) - sphere approx
     for (const e of this.entities) {
       if (e.dead) continue;
-      const eye = new THREE.Vector3(e.position.x, e.position.y + 1.6, e.position.z);
-      const to = new THREE.Vector3().subVectors(eye, origin);
+      const eye = new window.THREE.Vector3(e.position.x, e.position.y + 1.6, e.position.z);
+      const to = new window.THREE.Vector3().subVectors(eye, origin);
       const dist = to.length();
       if (dist > maxDistance) continue;
       // project origin onto ray closest approach to entity center
@@ -54997,7 +54999,7 @@ class World {
     // crude normal: check which face was hit
     const point = origin.clone().addScaledVector(dir, t);
     const eps = 0.01;
-    let normal = new THREE.Vector3(0, 1, 0);
+    let normal = new window.THREE.Vector3(0, 1, 0);
     const dx = Math.abs(point.x - box.min.x);
     const dx2 = Math.abs(point.x - box.max.x);
     const dy = Math.abs(point.y - box.min.y);
@@ -55022,8 +55024,8 @@ class World {
 
   spawnGrenade(position, direction) {
     const g = {
-      position: position ? position.clone() : new THREE.Vector3(0, 1.6, 0),
-      velocity: direction ? direction.clone().multiplyScalar(18) : new THREE.Vector3(0, 0, -18),
+      position: position ? position.clone() : new window.THREE.Vector3(0, 1.6, 0),
+      velocity: direction ? direction.clone().multiplyScalar(18) : new window.THREE.Vector3(0, 0, -18),
       velocityY: 6,
       life: 3.5,
       timer: 3.5,
@@ -55031,9 +55033,9 @@ class World {
       mesh: null,
     };
     // visual
-    const geo = new THREE.SphereGeometry(0.12, 8);
-    const mat = new THREE.MeshStandardMaterial({ color: 0x4a4a00 });
-    g.mesh = new THREE.Mesh(geo, mat);
+    const geo = new window.THREE.SphereGeometry(0.12, 8);
+    const mat = new window.THREE.MeshStandardMaterial({ color: 0x4a4a00 });
+    g.mesh = new window.THREE.Mesh(geo, mat);
     g.mesh.position.copy(g.position);
     this.scene.add(g.mesh);
     this.grenades.push(g);
@@ -55092,7 +55094,7 @@ class World {
     this.damageArea(pos, radius, 60);
 
     // visual flash
-    const light = new THREE.PointLight(0xffaa00, 8, radius * 2);
+    const light = new window.THREE.PointLight(0xffaa00, 8, radius * 2);
     light.position.copy(pos);
     this.scene.add(light);
     setTimeout(() => { this.scene.remove(light); }, 400);
@@ -55142,16 +55144,16 @@ class World {
     // debris
     const debrisCount = d.type === 'window' ? 3 : 8;
     for (let i = 0; i < debrisCount; i++) {
-      const p = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, 0.2), new THREE.MeshStandardMaterial({ color: 0x777777 }));
-      p.position.copy(d.position || (d.mesh ? d.mesh.position : new THREE.Vector3()));
-      const vel = new THREE.Vector3((Math.random()-0.5)*6, (Math.random())*4, (Math.random()-0.5)*6);
+      const p = new window.THREE.Mesh(new window.THREE.BoxGeometry(0.2, 0.2, 0.2), new window.THREE.MeshStandardMaterial({ color: 0x777777 }));
+      p.position.copy(d.position || (d.mesh ? d.mesh.position : new window.THREE.Vector3()));
+      const vel = new window.THREE.Vector3((Math.random()-0.5)*6, (Math.random())*4, (Math.random()-0.5)*6);
       this.debris.push({ mesh: p, position: p.position.clone(), velocity: vel, life: 2 });
       this.scene.add(p);
     }
     d.health = 0;
     if (this.audio) {
       const snd = d.type === 'window' ? 'impact_concrete' : 'impact_metal';
-      this.audio.play(snd, { pos: d.position || new THREE.Vector3(), volume: 0.5 });
+      this.audio.play(snd, { pos: d.position || new window.THREE.Vector3(), volume: 0.5 });
     }
   }
 
@@ -55217,7 +55219,7 @@ class World {
 
       // neutralize decay when no one present
       if (present.length === 0 && zone.team !== 'neutral') {
-        zone.progress = THREE.MathUtils.lerp(zone.progress, 0, dt * 0.2);
+        zone.progress = window.THREE.MathUtils.lerp(zone.progress, 0, dt * 0.2);
         if (Math.abs(zone.progress) < 0.05) { zone.progress = 0; zone.team = 'neutral'; }
       }
     }
@@ -55280,7 +55282,7 @@ class AISoldier {
 
     // Physics-lite position (simple AABB)
     this.position = position.clone();
-    this.velocity = new THREE.Vector3();
+    this.velocity = new window.THREE.Vector3();
     this.height = 1.7;
     this.radius = 0.35;
     this.eyeHeight = 1.6;
@@ -55486,7 +55488,7 @@ class AISoldier {
   }
 
   _moveToward(dt, target, speedMult) {
-    const dir = new THREE.Vector3().subVectors(target, this.position);
+    const dir = new window.THREE.Vector3().subVectors(target, this.position);
     dir.y = 0;
     const dist = dir.length();
     if (dist > 0.5) {
@@ -55527,7 +55529,7 @@ class AISoldier {
   }
 
   _faceTarget(target) {
-    const dir = new THREE.Vector3().subVectors(target, this.position);
+    const dir = new window.THREE.Vector3().subVectors(target, this.position);
     dir.y = 0;
     if (dir.length() > 0.01) {
       this.yaw = Math.atan2(dir.x, -dir.z);
@@ -55536,13 +55538,13 @@ class AISoldier {
 
   _canSeePlayer(player) {
     if (player.dead) return false;
-    const eye = new THREE.Vector3(this.position.x, this.position.y + this.eyeHeight, this.position.z);
-    const toPlayer = new THREE.Vector3().subVectors(player.position, eye);
+    const eye = new window.THREE.Vector3(this.position.x, this.position.y + this.eyeHeight, this.position.z);
+    const toPlayer = new window.THREE.Vector3().subVectors(player.position, eye);
     const dist = toPlayer.length();
     if (dist > this.detectRange) return false;
     toPlayer.normalize();
     // facing cone
-    const forward = new THREE.Vector3(Math.sin(this.yaw), 0, -Math.cos(this.yaw));
+    const forward = new window.THREE.Vector3(Math.sin(this.yaw), 0, -Math.cos(this.yaw));
     const dot = forward.dot(toPlayer);
     if (dot < Math.cos(this.detectCone / 2)) return false;
     // line of sight raycast (ignore the AI itself and player)
@@ -55570,8 +55572,8 @@ class AISoldier {
     this.mag--;
     this.recoilPitch = 0.4;
     // Muzzle position (approx)
-    const muzzle = new THREE.Vector3(this.position.x, this.position.y + this.eyeHeight - 0.1, this.position.z);
-    const dir = new THREE.Vector3().subVectors(this.lastSeenPlayerPos, muzzle);
+    const muzzle = new window.THREE.Vector3(this.position.x, this.position.y + this.eyeHeight - 0.1, this.position.z);
+    const dir = new window.THREE.Vector3().subVectors(this.lastSeenPlayerPos, muzzle);
     dir.y += 0.05; // slight aim up
     dir.normalize();
 
@@ -55579,8 +55581,8 @@ class AISoldier {
     const spread = this.weaponDef.accuracy;
     const r1 = Math.random() * Math.PI * 2;
     const r2 = Math.sqrt(Math.random());
-    const right = new THREE.Vector3(Math.cos(r1), 0, Math.sin(r1)).multiplyScalar(r2 * spread);
-    const up = new THREE.Vector3(0, r2 * spread, 0);
+    const right = new window.THREE.Vector3(Math.cos(r1), 0, Math.sin(r1)).multiplyScalar(r2 * spread);
+    const up = new window.THREE.Vector3(0, r2 * spread, 0);
     dir.add(right).add(up).normalize();
 
     // tracer visual
@@ -55637,32 +55639,32 @@ class AISoldier {
 /* ---------- AI model builder ---------- */
 
 function buildAIModel(team) {
-  const group = new THREE.Group();
+  const group = new window.THREE.Group();
   const uniform = team === 'enemy' ? 0x5a2a2a : 0x2a4a5a;
   const skin = 0xe0ac69;
   const gear = 0x333333;
 
-  const matBody = new THREE.MeshStandardMaterial({ color: uniform, roughness: 0.7, metalness: 0.2 });
-  const matSkin = new THREE.MeshStandardMaterial({ color: skin, roughness: 0.8, metalness: 0.1 });
-  const matGear = new THREE.MeshStandardMaterial({ color: gear, roughness: 0.6, metalness: 0.3 });
+  const matBody = new window.THREE.MeshStandardMaterial({ color: uniform, roughness: 0.7, metalness: 0.2 });
+  const matSkin = new window.THREE.MeshStandardMaterial({ color: skin, roughness: 0.8, metalness: 0.1 });
+  const matGear = new window.THREE.MeshStandardMaterial({ color: gear, roughness: 0.6, metalness: 0.3 });
 
   // Body
-  group.add(new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.7, 0.3), matBody));
+  group.add(new window.THREE.Mesh(new window.THREE.BoxGeometry(0.4, 0.7, 0.3), matBody));
   // Head
-  const head = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.26, 0.26), matSkin);
+  const head = new window.THREE.Mesh(new window.THREE.BoxGeometry(0.26, 0.26, 0.26), matSkin);
   head.position.set(0, 0.5, 0);
   group.add(head);
   // Helmet
-  const helm = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.22, 0.3), matGear);
+  const helm = new window.THREE.Mesh(new window.THREE.BoxGeometry(0.3, 0.22, 0.3), matGear);
   helm.position.set(0, 0.62, 0);
   group.add(helm);
   // Legs
-  group.add(new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.55, 0.28), matBody));
+  group.add(new window.THREE.Mesh(new window.THREE.BoxGeometry(0.28, 0.55, 0.28), matBody));
   group.children[group.children.length-1].position.set(0, 0.1, 0);
   // Arms
-  group.add(new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.5, 0.14), matSkin));
+  group.add(new window.THREE.Mesh(new window.THREE.BoxGeometry(0.14, 0.5, 0.14), matSkin));
   group.children[group.children.length-1].position.set(-0.28, 0.3, 0);
-  group.add(new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.5, 0.14), matSkin));
+  group.add(new window.THREE.Mesh(new window.THREE.BoxGeometry(0.14, 0.5, 0.14), matSkin));
   group.children[group.children.length-1].position.set(0.28, 0.3, 0);
 
   group.traverse((c) => { c.castShadow = true; c.receiveShadow = true; });
@@ -55775,7 +55777,7 @@ class AISystem {
       const x = player.position.x + Math.sin(angle) * dist;
       const z = player.position.z + Math.cos(angle) * dist;
       const y = 0.1;
-      const pos = new THREE.Vector3(x, y, z);
+      const pos = new window.THREE.Vector3(x, y, z);
       // check not colliding
       let ok = true;
       for (const c of colliders) {
@@ -55815,16 +55817,16 @@ class AISystem {
 
 
 
-const matConcrete = new THREE.MeshStandardMaterial({ color: 0x888888, roughness: 0.8, metalness: 0.2 });
-const matConcreteDark = new THREE.MeshStandardMaterial({ color: 0x6b6b6b, roughness: 0.8, metalness: 0.2 });
-const matGlass = new THREE.MeshStandardMaterial({ color: 0xbbddff, transparent: true, opacity: 0.55, metalness: 0.1, roughness: 0.1 });
-const matGlassBroken = new THREE.MeshStandardMaterial({ color: 0x99aabb, transparent: true, opacity: 0.35, metalness: 0.1, roughness: 0.4 });
-const matMetal = new THREE.MeshStandardMaterial({ color: 0x5a5a5a, roughness: 0.4, metalness: 0.9 });
-const matGrass = new THREE.MeshStandardMaterial({ color: 0x4a6741, roughness: 1, metalness: 0 });
-const matBrick = new THREE.MeshStandardMaterial({ color: 0x9c5a44, roughness: 0.9, metalness: 0 });
-const matWood = new THREE.MeshStandardMaterial({ color: 0x8b5a2b, roughness: 0.9, metalness: 0 });
-const matTire = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.9, metalness: 0.1 });
-const matWindowFrame = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, roughness: 0.6, metalness: 0.3 });
+const matConcrete = new window.THREE.MeshStandardMaterial({ color: 0x888888, roughness: 0.8, metalness: 0.2 });
+const matConcreteDark = new window.THREE.MeshStandardMaterial({ color: 0x6b6b6b, roughness: 0.8, metalness: 0.2 });
+const matGlass = new window.THREE.MeshStandardMaterial({ color: 0xbbddff, transparent: true, opacity: 0.55, metalness: 0.1, roughness: 0.1 });
+const matGlassBroken = new window.THREE.MeshStandardMaterial({ color: 0x99aabb, transparent: true, opacity: 0.35, metalness: 0.1, roughness: 0.4 });
+const matMetal = new window.THREE.MeshStandardMaterial({ color: 0x5a5a5a, roughness: 0.4, metalness: 0.9 });
+const matGrass = new window.THREE.MeshStandardMaterial({ color: 0x4a6741, roughness: 1, metalness: 0 });
+const matBrick = new window.THREE.MeshStandardMaterial({ color: 0x9c5a44, roughness: 0.9, metalness: 0 });
+const matWood = new window.THREE.MeshStandardMaterial({ color: 0x8b5a2b, roughness: 0.9, metalness: 0 });
+const matTire = new window.THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.9, metalness: 0.1 });
+const matWindowFrame = new window.THREE.MeshStandardMaterial({ color: 0x2a2a2a, roughness: 0.6, metalness: 0.3 });
 
 class MapBuilder {
   constructor() {
@@ -55840,19 +55842,19 @@ class MapBuilder {
   /* ================= MAIN BUILDER ================= */
 
   buildUrbanMap(size = 220) {
-    const group = new THREE.Group();
+    const group = new window.THREE.Group();
 
     // 1. Ground
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(size * 2, size * 2), matGrass);
+    const ground = new window.THREE.Mesh(new window.THREE.PlaneGeometry(size * 2, size * 2), matGrass);
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
     group.add(ground);
     this.meshes.push(ground);
-    this.colliders.push({ min: new THREE.Vector3(-size, -0.1, -size), max: new THREE.Vector3(size, 0.1, size), type: 'ground' });
+    this.colliders.push({ min: new window.THREE.Vector3(-size, -0.1, -size), max: new window.THREE.Vector3(size, 0.1, size), type: 'ground' });
 
     // 2. Roads (grid)
-    const roadMat = new THREE.MeshStandardMaterial({ color: 0x333333, roughness: 0.9, metalness: 0.1 });
-    const roadLine = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.6 });
+    const roadMat = new window.THREE.MeshStandardMaterial({ color: 0x333333, roughness: 0.9, metalness: 0.1 });
+    const roadLine = new window.THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.6 });
     const blockSize = 28;
     const roadWidth = 8;
     const half = size / 2;
@@ -55861,12 +55863,12 @@ class MapBuilder {
     for (let gx = -half; gx < half; gx += blockSize) {
       for (let gz = -half; gz < half; gz += blockSize) {
         // road strips along edges of each block
-        const hRoad = new THREE.Mesh(new THREE.PlaneGeometry(blockSize, roadWidth), roadMat);
+        const hRoad = new window.THREE.Mesh(new window.THREE.PlaneGeometry(blockSize, roadWidth), roadMat);
         hRoad.rotation.x = -Math.PI / 2;
         hRoad.position.set(gx + blockSize / 2, 0.02, gz + blockSize / 2);
         group.add(hRoad); this.meshes.push(hRoad);
 
-        const vRoad = new THREE.Mesh(new THREE.PlaneGeometry(roadWidth, blockSize), roadMat);
+        const vRoad = new window.THREE.Mesh(new window.THREE.PlaneGeometry(roadWidth, blockSize), roadMat);
         vRoad.rotation.x = -Math.PI / 2;
         vRoad.position.set(gx + blockSize / 2, 0.02, gz + blockSize / 2);
         // vRoad needs rotation 90
@@ -55874,11 +55876,11 @@ class MapBuilder {
         group.add(vRoad); this.meshes.push(vRoad);
 
         // road colliders
-        this.colliders.push({ min: new THREE.Vector3(gx - blockSize/2 - roadWidth/2, 0, gz - blockSize/2), max: new THREE.Vector3(gx + blockSize/2 + roadWidth/2, 0.05, gz + blockSize/2), type: 'road' });
-        this.colliders.push({ min: new THREE.Vector3(gx - blockSize/2, 0, gz - blockSize/2 - roadWidth/2), max: new THREE.Vector3(gx + blockSize/2, 0.05, gz + blockSize/2 + roadWidth/2), type: 'road' });
+        this.colliders.push({ min: new window.THREE.Vector3(gx - blockSize/2 - roadWidth/2, 0, gz - blockSize/2), max: new window.THREE.Vector3(gx + blockSize/2 + roadWidth/2, 0.05, gz + blockSize/2), type: 'road' });
+        this.colliders.push({ min: new window.THREE.Vector3(gx - blockSize/2, 0, gz - blockSize/2 - roadWidth/2), max: new window.THREE.Vector3(gx + blockSize/2, 0.05, gz + blockSize/2 + roadWidth/2), type: 'road' });
 
         // road lane lines
-        const line = new THREE.Mesh(new THREE.PlaneGeometry(blockSize - 2, 0.2), roadLine);
+        const line = new window.THREE.Mesh(new window.THREE.PlaneGeometry(blockSize - 2, 0.2), roadLine);
         line.rotation.x = -Math.PI / 2;
         line.position.set(gx + blockSize / 2, 0.03, gz + blockSize / 2);
         group.add(line); this.meshes.push(line);
@@ -55911,11 +55913,11 @@ class MapBuilder {
 
     // 5. Capture zones (5 points: center + 4 corners-ish)
     const cz = [
-      { pos: new THREE.Vector3(0, 0, 0), name: 'City Center' },
-      { pos: new THREE.Vector3(-70, 0, -70), name: 'North Block' },
-      { pos: new THREE.Vector3(70, 0, -70), name: 'South Block' },
-      { pos: new THREE.Vector3(-70, 0, 70), name: 'West Block' },
-      { pos: new THREE.Vector3(70, 0, 70), name: 'East Block' },
+      { pos: new window.THREE.Vector3(0, 0, 0), name: 'City Center' },
+      { pos: new window.THREE.Vector3(-70, 0, -70), name: 'North Block' },
+      { pos: new window.THREE.Vector3(70, 0, -70), name: 'South Block' },
+      { pos: new window.THREE.Vector3(-70, 0, 70), name: 'West Block' },
+      { pos: new window.THREE.Vector3(70, 0, 70), name: 'East Block' },
     ];
     cz.forEach((c, i) => {
       const zone = this._addCaptureMarker(group, c.pos, c.name);
@@ -55924,18 +55926,18 @@ class MapBuilder {
 
     // 6. Spawn points
     this.spawnPoints.teamA = [
-      new THREE.Vector3(-85, 2, -85),
-      new THREE.Vector3(-90, 2, -75),
-      new THREE.Vector3(-80, 2, -90),
+      new window.THREE.Vector3(-85, 2, -85),
+      new window.THREE.Vector3(-90, 2, -75),
+      new window.THREE.Vector3(-80, 2, -90),
     ];
     this.spawnPoints.teamB = [
-      new THREE.Vector3(85, 2, 85),
-      new THREE.Vector3(90, 2, 75),
-      new THREE.Vector3(80, 2, 90),
+      new window.THREE.Vector3(85, 2, 85),
+      new window.THREE.Vector3(90, 2, 75),
+      new window.THREE.Vector3(80, 2, 90),
     ];
 
     // center spawn (training / ffa)
-    this.spawnPoints.center = new THREE.Vector3(0, 2, 0);
+    this.spawnPoints.center = new window.THREE.Vector3(0, 2, 0);
 
     return { group, colliders: this.colliders, captureZones: this.captureZones,
       spawnPoints: this.spawnPoints, cover: this.coverObjects, destructibles: this.destructibles };
@@ -55944,16 +55946,16 @@ class MapBuilder {
   /* ================= BUILDING ================= */
 
   _addBuilding(group, cx, cy, cz, w, h, d, accessible) {
-    const building = new THREE.Group();
+    const building = new window.THREE.Group();
 
     // Main shell
-    const shell = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), matConcrete);
+    const shell = new window.THREE.Mesh(new window.THREE.BoxGeometry(w, h, d), matConcrete);
     shell.position.set(0, h / 2, 0);
     shell.receiveShadow = true; shell.castShadow = true;
     building.add(shell);
 
     // Roof
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(w + 1, 0.6, d + 1), matConcreteDark);
+    const roof = new window.THREE.Mesh(new window.THREE.BoxGeometry(w + 1, 0.6, d + 1), matConcreteDark);
     roof.position.set(0, h + 0.3, 0);
     roof.receiveShadow = true; roof.castShadow = true;
     building.add(roof);
@@ -55967,7 +55969,7 @@ class MapBuilder {
       for (let c = 0; c < windowCols; c++) {
         const wx = -w/2 + 1.2 + c * (w - 2.4) / Math.max(1, windowCols - 1);
         // front face
-        const win = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.6, 0.12), matGlass);
+        const win = new window.THREE.Mesh(new window.THREE.BoxGeometry(1.4, 1.6, 0.12), matGlass);
         win.position.set(wx, wy, d/2 + 0.06);
         win.receiveShadow = true;
         building.add(win);
@@ -55984,7 +55986,7 @@ class MapBuilder {
         this.meshes.push(winB);
 
         // side faces (left/right)
-        const winL = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.6, 0.12), matGlass);
+        const winL = new window.THREE.Mesh(new window.THREE.BoxGeometry(1.4, 1.6, 0.12), matGlass);
         winL.position.set(w/2 + 0.06, wy, -d/2 + 1.2 + c * (d - 2.4) / Math.max(1, windowCols - 1));
         winL.rotation.y = Math.PI / 2;
         building.add(winL);
@@ -56002,7 +56004,7 @@ class MapBuilder {
 
     // Door (front center) if accessible
     if (accessible) {
-      const door = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.9, 0.12), matWood);
+      const door = new window.THREE.Mesh(new window.THREE.BoxGeometry(0.9, 1.9, 0.12), matWood);
       door.position.set(0, 0.95, d/2 + 0.06);
       door.receiveShadow = true; door.castShadow = true;
       building.add(door);
@@ -56010,13 +56012,13 @@ class MapBuilder {
       this.meshes.push(door);
 
       // Door frame
-      const frame = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.1, 0.2), matWindowFrame);
+      const frame = new window.THREE.Mesh(new window.THREE.BoxGeometry(1.1, 2.1, 0.2), matWindowFrame);
       frame.position.set(0, 0.95, d/2 + 0.12);
       building.add(frame);
       this.meshes.push(frame);
 
       // Interior: hollow out by adding floor & interior walls (visual only, collider handled separately)
-      const interiorFloor = new THREE.Mesh(new THREE.BoxGeometry(w - 0.4, 0.1, d - 0.4), matConcreteDark);
+      const interiorFloor = new window.THREE.Mesh(new window.THREE.BoxGeometry(w - 0.4, 0.1, d - 0.4), matConcreteDark);
       interiorFloor.position.set(0, 0.05, 0);
       building.add(interiorFloor);
       this.meshes.push(interiorFloor);
@@ -56030,45 +56032,45 @@ class MapBuilder {
 
       // Left wall (x = -hw)
       this.colliders.push({
-        min: new THREE.Vector3(cx - hw, 0, cz - hd),
-        max: new THREE.Vector3(cx - hw + wallTh, h, cz + hd),
+        min: new window.THREE.Vector3(cx - hw, 0, cz - hd),
+        max: new window.THREE.Vector3(cx - hw + wallTh, h, cz + hd),
         type: 'building-wall',
       });
       // Right wall (x = +hw)
       this.colliders.push({
-        min: new THREE.Vector3(cx + hw - wallTh, 0, cz - hd),
-        max: new THREE.Vector3(cx + hw, h, cz + hd),
+        min: new window.THREE.Vector3(cx + hw - wallTh, 0, cz - hd),
+        max: new window.THREE.Vector3(cx + hw, h, cz + hd),
         type: 'building-wall',
       });
       // Back wall (z = -hd)
       this.colliders.push({
-        min: new THREE.Vector3(cx - hw + wallTh, 0, cz - hd),
-        max: new THREE.Vector3(cx + hw - wallTh, h, cz - hd + wallTh),
+        min: new window.THREE.Vector3(cx - hw + wallTh, 0, cz - hd),
+        max: new window.THREE.Vector3(cx + hw - wallTh, h, cz - hd + wallTh),
         type: 'building-wall',
       });
       // Front wall left of door (z = +hd)
       this.colliders.push({
-        min: new THREE.Vector3(cx - hw + wallTh, 0, cz + hd - wallTh),
-        max: new THREE.Vector3(cx + doorX - doorW / 2, h, cz + hd),
+        min: new window.THREE.Vector3(cx - hw + wallTh, 0, cz + hd - wallTh),
+        max: new window.THREE.Vector3(cx + doorX - doorW / 2, h, cz + hd),
         type: 'building-wall',
       });
       // Front wall right of door (z = +hd)
       this.colliders.push({
-        min: new THREE.Vector3(cx + doorX + doorW / 2, 0, cz + hd - wallTh),
-        max: new THREE.Vector3(cx + hw - wallTh, h, cz + hd),
+        min: new window.THREE.Vector3(cx + doorX + doorW / 2, 0, cz + hd - wallTh),
+        max: new window.THREE.Vector3(cx + hw - wallTh, h, cz + hd),
         type: 'building-wall',
       });
       // Interior floor
       this.colliders.push({
-        min: new THREE.Vector3(cx - hw + 0.4, 0, cz - hd + 0.4),
-        max: new THREE.Vector3(cx + hw - 0.4, 0.12, cz + hd - 0.4),
+        min: new window.THREE.Vector3(cx - hw + 0.4, 0, cz - hd + 0.4),
+        max: new window.THREE.Vector3(cx + hw - 0.4, 0.12, cz + hd - 0.4),
         type: 'building-floor',
       });
     } else {
       // Solid building collider
       this.colliders.push({
-        min: new THREE.Vector3(cx - w/2, 0, cz - d/2),
-        max: new THREE.Vector3(cx + w/2, h, cz + d/2),
+        min: new window.THREE.Vector3(cx - w/2, 0, cz - d/2),
+        max: new window.THREE.Vector3(cx + w/2, h, cz + d/2),
         type: 'building',
       });
     }
@@ -56081,67 +56083,67 @@ class MapBuilder {
   /* ================= COVER OBJECTS ================= */
 
   _addCover(group, x, z, type) {
-    const obj = new THREE.Group();
+    const obj = new window.THREE.Group();
     let aabb = null;
     const yOff = 0;
     let destructible = false;
     let health = 50;
 
     if (type === 'crate') {
-      const crate = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), matWood);
+      const crate = new window.THREE.Mesh(new window.THREE.BoxGeometry(1.2, 1.2, 1.2), matWood);
       crate.position.set(0, 0.6, 0);
       crate.castShadow = true; crate.receiveShadow = true;
       obj.add(crate);
-      aabb = { min: new THREE.Vector3(x-0.6, 0, z-0.6), max: new THREE.Vector3(x+0.6, 1.2, z+0.6) };
+      aabb = { min: new window.THREE.Vector3(x-0.6, 0, z-0.6), max: new window.THREE.Vector3(x+0.6, 1.2, z+0.6) };
       destructible = true; health = 60;
     } else if (type === 'barrier') {
-      const b = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.9, 0.4), matConcrete);
+      const b = new window.THREE.Mesh(new window.THREE.BoxGeometry(1.6, 0.9, 0.4), matConcrete);
       b.position.set(0, 0.45, 0);
       b.castShadow = true; b.receiveShadow = true;
       obj.add(b);
-      const top = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.3, 0.5), matMetal);
+      const top = new window.THREE.Mesh(new window.THREE.BoxGeometry(1.8, 0.3, 0.5), matMetal);
       top.position.set(0, 0.95, 0);
       top.castShadow = true; top.receiveShadow = true;
       obj.add(top);
-      aabb = { min: new THREE.Vector3(x-0.9, 0, z-0.25), max: new THREE.Vector3(x+0.9, 1.2, z+0.25) };
+      aabb = { min: new window.THREE.Vector3(x-0.9, 0, z-0.25), max: new window.THREE.Vector3(x+0.9, 1.2, z+0.25) };
       health = 120;
     } else if (type === 'sandbag') {
-      const bag = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.5, 1.4), new THREE.MeshStandardMaterial({ color: 0x7a6a4a, roughness: 1, metalness: 0 }));
+      const bag = new window.THREE.Mesh(new window.THREE.BoxGeometry(1.4, 0.5, 1.4), new window.THREE.MeshStandardMaterial({ color: 0x7a6a4a, roughness: 1, metalness: 0 }));
       bag.position.set(0, 0.25, 0);
       bag.castShadow = true; bag.receiveShadow = true;
       obj.add(bag);
       const bag2 = bag.clone(); bag2.position.set(0, 0.75, 0);
       obj.add(bag2);
-      aabb = { min: new THREE.Vector3(x-0.7, 0, z-0.7), max: new THREE.Vector3(x+0.7, 1.0, z+0.7) };
+      aabb = { min: new window.THREE.Vector3(x-0.7, 0, z-0.7), max: new window.THREE.Vector3(x+0.7, 1.0, z+0.7) };
       health = 40;
     } else if (type === 'car') {
-      const body = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.9, 4.2), matMetal);
+      const body = new window.THREE.Mesh(new window.THREE.BoxGeometry(1.8, 0.9, 4.2), matMetal);
       body.position.set(0, 0.55, 0);
       body.castShadow = true; body.receiveShadow = true;
       obj.add(body);
-      const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.7, 1.8), matGlass);
+      const cabin = new window.THREE.Mesh(new window.THREE.BoxGeometry(1.5, 0.7, 1.8), matGlass);
       cabin.position.set(0, 1.0, 0.4);
       obj.add(cabin);
       // wheels
       for (let sx of [-1, 1]) {
         for (let sz of [-1.4, 1.4]) {
-          const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.5, 12), matTire);
+          const wh = new window.THREE.Mesh(new window.THREE.CylinderGeometry(0.35, 0.35, 0.5, 12), matTire);
           wh.rotation.z = Math.PI / 2;
           wh.position.set(sx * 1.05, 0.55, sz);
           obj.add(wh);
         }
       }
-      aabb = { min: new THREE.Vector3(x-1.0, 0, z-2.3), max: new THREE.Vector3(x+1.0, 1.5, z+2.3) };
+      aabb = { min: new window.THREE.Vector3(x-1.0, 0, z-2.3), max: new window.THREE.Vector3(x+1.0, 1.5, z+2.3) };
       destructible = true; health = 100;
     } else if (type === 'dumpster') {
-      const bin = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.1, 1.8), new THREE.MeshStandardMaterial({ color: 0x2a2a2a, roughness: 0.5, metalness: 0.6 }));
+      const bin = new window.THREE.Mesh(new window.THREE.BoxGeometry(1.2, 1.1, 1.8), new window.THREE.MeshStandardMaterial({ color: 0x2a2a2a, roughness: 0.5, metalness: 0.6 }));
       bin.position.set(0, 0.55, 0);
       bin.castShadow = true; bin.receiveShadow = true;
       obj.add(bin);
-      const lid = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.1, 1.9), matMetal);
+      const lid = new window.THREE.Mesh(new window.THREE.BoxGeometry(1.3, 0.1, 1.9), matMetal);
       lid.position.set(0, 1.1, 0);
       obj.add(lid);
-      aabb = { min: new THREE.Vector3(x-0.65, 0, z-1.0), max: new THREE.Vector3(x+0.65, 1.6, z+1.0) };
+      aabb = { min: new window.THREE.Vector3(x-0.65, 0, z-1.0), max: new window.THREE.Vector3(x+0.65, 1.6, z+1.0) };
       destructible = true; health = 80;
     }
 
@@ -56161,15 +56163,15 @@ class MapBuilder {
   /* ================= CAPTURE MARKER ================= */
 
   _addCaptureMarker(group, pos, name) {
-    const marker = new THREE.Group();
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 0.4, 16), new THREE.MeshStandardMaterial({ color: 0xffcc00 }));
+    const marker = new window.THREE.Group();
+    const base = new window.THREE.Mesh(new window.THREE.CylinderGeometry(1.5, 1.5, 0.4, 16), new window.THREE.MeshStandardMaterial({ color: 0xffcc00 }));
     base.position.set(0, 0.2, 0);
     base.receiveShadow = true;
     marker.add(base);
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 3, 8), matMetal);
+    const pole = new window.THREE.Mesh(new window.THREE.CylinderGeometry(0.1, 0.1, 3, 8), matMetal);
     pole.position.set(0, 1.7, 0);
     marker.add(pole);
-    const flag = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1, 0.1), new THREE.MeshStandardMaterial({ color: 0xff4444 }));
+    const flag = new window.THREE.Mesh(new window.THREE.BoxGeometry(1.6, 1, 0.1), new window.THREE.MeshStandardMaterial({ color: 0xff4444 }));
     flag.position.set(0, 3.2, 0.06);
     marker.add(flag);
     marker.position.copy(pos);
@@ -56186,31 +56188,31 @@ class MapBuilder {
     this.spawnPoints = { teamA: [], teamB: [] };
     this.coverObjects = []; this.destructibles = [];
 
-    const group = new THREE.Group();
+    const group = new window.THREE.Group();
     const size = 90;
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(size, size), matGrass);
+    const ground = new window.THREE.Mesh(new window.THREE.PlaneGeometry(size, size), matGrass);
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
     group.add(ground); this.meshes.push(ground);
-    this.colliders.push({ min: new THREE.Vector3(-size/2,-0.1,-size/2), max: new THREE.Vector3(size/2,0.1,size/2), type:'ground' });
+    this.colliders.push({ min: new window.THREE.Vector3(-size/2,-0.1,-size/2), max: new window.THREE.Vector3(size/2,0.1,size/2), type:'ground' });
 
     // warehouse building center
-    const wh = new THREE.Group();
-    const shell = new THREE.Mesh(new THREE.BoxGeometry(34, 12, 22), matConcrete);
+    const wh = new window.THREE.Group();
+    const shell = new window.THREE.Mesh(new window.THREE.BoxGeometry(34, 12, 22), matConcrete);
     shell.position.set(0, 6, 0); shell.receiveShadow=true; shell.castShadow=true;
     wh.add(shell);
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(36, 1, 24), matConcreteDark);
+    const roof = new window.THREE.Mesh(new window.THREE.BoxGeometry(36, 1, 24), matConcreteDark);
     roof.position.set(0, 12.6, 0); roof.receiveShadow=true; roof.castShadow=true;
     wh.add(roof);
     // big doors
-    const door = new THREE.Mesh(new THREE.BoxGeometry(6, 5, 0.2), matMetal);
+    const door = new window.THREE.Mesh(new window.THREE.BoxGeometry(6, 5, 0.2), matMetal);
     door.position.set(0, 2.5, 11.1); door.castShadow=true; door.receiveShadow=true;
     wh.add(door);
     const door2 = door.clone(); door2.position.set(0, 2.5, -11.1); door2.rotation.y=Math.PI;
     wh.add(door2);
     wh.position.set(0,0,0);
     group.add(wh); this.meshes.push(wh);
-    this.colliders.push({ min: new THREE.Vector3(-17, 0, -11), max: new THREE.Vector3(17, 12, 11), type:'building' });
+    this.colliders.push({ min: new window.THREE.Vector3(-17, 0, -11), max: new window.THREE.Vector3(17, 12, 11), type:'building' });
 
     // cover
     for (let i = 0; i < 18; i++) {
@@ -56224,18 +56226,18 @@ class MapBuilder {
 
     // capture points (domination style 3)
     const cz = [
-      { pos: new THREE.Vector3(-30,0,0), name:'A' },
-      { pos: new THREE.Vector3(0,0,0), name:'B' },
-      { pos: new THREE.Vector3(30,0,0), name:'C' },
+      { pos: new window.THREE.Vector3(-30,0,0), name:'A' },
+      { pos: new window.THREE.Vector3(0,0,0), name:'B' },
+      { pos: new window.THREE.Vector3(30,0,0), name:'C' },
     ];
     cz.forEach((c,i)=>{
       const zone = this._addCaptureMarker(group, c.pos, c.name);
       this.captureZones.push({ id:'cp'+i, name:c.name, position:c.pos, radius:10, team:'neutral', progress:0 });
     });
 
-    this.spawnPoints.teamA = [new THREE.Vector3(-42,2,-42), new THREE.Vector3(-45,2,20)];
-    this.spawnPoints.teamB = [new THREE.Vector3(42,2,42), new THREE.Vector3(45,2,-20)];
-    this.spawnPoints.center = new THREE.Vector3(0,2,0);
+    this.spawnPoints.teamA = [new window.THREE.Vector3(-42,2,-42), new window.THREE.Vector3(-45,2,20)];
+    this.spawnPoints.teamB = [new window.THREE.Vector3(42,2,42), new window.THREE.Vector3(45,2,-20)];
+    this.spawnPoints.center = new window.THREE.Vector3(0,2,0);
 
     return { group, colliders: this.colliders, captureZones: this.captureZones, spawnPoints: this.spawnPoints };
   }
@@ -56247,23 +56249,23 @@ class MapBuilder {
     this.spawnPoints = { teamA: [], teamB: [] };
     this.coverObjects = []; this.destructibles = [];
 
-    const group = new THREE.Group();
+    const group = new window.THREE.Group();
     const size = 120;
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(size, size), matGrass);
+    const ground = new window.THREE.Mesh(new window.THREE.PlaneGeometry(size, size), matGrass);
     ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
     group.add(ground); this.meshes.push(ground);
-    this.colliders.push({ min: new THREE.Vector3(-size/2,-0.1,-size/2), max: new THREE.Vector3(size/2,0.1,size/2), type:'ground' });
+    this.colliders.push({ min: new window.THREE.Vector3(-size/2,-0.1,-size/2), max: new window.THREE.Vector3(size/2,0.1,size/2), type:'ground' });
 
     // shooting lane targets downrange
-    const start = new THREE.Vector3(0,2,-45);
+    const start = new window.THREE.Vector3(0,2,-45);
     for (let i = 0; i < 8; i++) {
       const x = -12 + i * 3.5;
       const z = 35 + i * 0;
-      const target = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.6, 0.2), new THREE.MeshStandardMaterial({ color: 0xff4444 }));
+      const target = new window.THREE.Mesh(new window.THREE.BoxGeometry(0.8, 1.6, 0.2), new window.THREE.MeshStandardMaterial({ color: 0xff4444 }));
       target.position.set(x, 0.8, z); target.castShadow=true; target.receiveShadow=true;
       group.add(target); this.meshes.push(target);
       this.destructibles.push({ mesh: target, health: 30, type: 'target', position: target.position.clone() });
-      this.colliders.push({ min: target.position.clone().add(new THREE.Vector3(-0.4,0,-0.1)), max: target.position.clone().add(new THREE.Vector3(0.4,1.6,0.1)), type:'target' });
+      this.colliders.push({ min: target.position.clone().add(new window.THREE.Vector3(-0.4,0,-0.1)), max: target.position.clone().add(new window.THREE.Vector3(0.4,1.6,0.1)), type:'target' });
     }
 
     // cover obstacles
@@ -56274,13 +56276,13 @@ class MapBuilder {
     }
 
     // vehicle test pad
-    const pad = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), matConcrete);
+    const pad = new window.THREE.Mesh(new window.THREE.PlaneGeometry(40, 40), matConcrete);
     pad.rotation.x = -Math.PI / 2; pad.position.set(20, 0.02, -20);
     group.add(pad); this.meshes.push(pad);
 
-    this.spawnPoints.center = new THREE.Vector3(0, 2, -45);
-    this.spawnPoints.teamA = [new THREE.Vector3(0,2,-45)];
-    this.spawnPoints.teamB = [new THREE.Vector3(5,2,-45)];
+    this.spawnPoints.center = new window.THREE.Vector3(0, 2, -45);
+    this.spawnPoints.teamA = [new window.THREE.Vector3(0,2,-45)];
+    this.spawnPoints.teamB = [new window.THREE.Vector3(5,2,-45)];
 
     return { group, colliders: this.colliders, captureZones: [], spawnPoints: this.spawnPoints };
   }
@@ -57713,7 +57715,7 @@ class UI {
 
     // Compass rotation based on camera yaw
     const yaw = (player.camera ? player.camera.yaw : 0);
-    const deg = (THREE.MathUtils.radToDeg(yaw) + 360) % 360;
+    const deg = (window.THREE.MathUtils.radToDeg(yaw) + 360) % 360;
     this.elements.compass.style.transform = `translateX(-50%) rotate(${deg}deg)`;
     // rotate ticks opposite so labels stay upright
     const ticks = this.elements.compass.querySelector('#compass-ticks');
@@ -57927,7 +57929,7 @@ class GameMode {
   getSpawnPoint(team) {
     const pts = team === 'A' ? this.world.spawnPoints.teamA : this.world.spawnPoints.teamB;
     if (pts && pts.length) return pts[Math.floor(Math.random() * pts.length)].clone();
-    return this.world.spawnPoints.center ? this.world.spawnPoints.center.clone() : new THREE.Vector3(0, 2, 0);
+    return this.world.spawnPoints.center ? this.world.spawnPoints.center.clone() : new window.THREE.Vector3(0, 2, 0);
   }
 
   onPlayerDeath(player, source) {
@@ -58535,7 +58537,7 @@ class Game {
   _pickSpawn(team, mapData) {
     const pts = team === 'A' ? mapData.spawnPoints.teamA : mapData.spawnPoints.teamB;
     if (pts && pts.length) return pts[Math.floor(Math.random() * pts.length)].clone();
-    return mapData.spawnPoints.center ? mapData.spawnPoints.center.clone() : new THREE.Vector3(0, 2, 0);
+    return mapData.spawnPoints.center ? mapData.spawnPoints.center.clone() : new window.THREE.Vector3(0, 2, 0);
   }
 
   _respawnPlayer() {
@@ -58669,9 +58671,9 @@ class Game {
   }
 
   _spawnTracer(pos, dir) {
-    const geom = new THREE.BoxGeometry(0.015, 0.015, 0.55);
-    const mat = new THREE.MeshBasicMaterial({ color: 0x00ff44 });
-    const m = new THREE.Mesh(geom, mat);
+    const geom = new window.THREE.BoxGeometry(0.015, 0.015, 0.55);
+    const mat = new window.THREE.MeshBasicMaterial({ color: 0x00ff44 });
+    const m = new window.THREE.Mesh(geom, mat);
     m.position.copy(pos);
     m.lookAt(pos.clone().add(dir));
     m.rotateX(Math.PI / 2);
@@ -58767,12 +58769,14 @@ class Game {
 }
 
 
-try{const ld=document.getElementById('loading');if(ld)ld.style.display='none';}catch(e){}
+/* ===== GAME START ===== */
+try { window.game = new Game('game-canvas'); } catch (e) {
+  const el = document.createElement('div');
+  el.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:#000;color:#f00;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:monospace;padding:20px;}';
+  el.innerHTML = '<h2>GAME LOAD ERROR</h2><pre>' + String(e).replace(/</g, '&lt;') + '</pre><p>Check browser console (F12).</p>';
+  document.body.appendChild(el);
+}
 
-window.game = null;
-try { window.game = new Game('game-canvas'); } catch (e) { const el = document.createElement('div'); el.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;background:#000;color:#f00;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:monospace;padding:20px;'; el.innerHTML = '<h2>GAME LOAD ERROR</h2><pre>'+String(e).replace(/</g,'&lt;')+'</pre><p>Check browser console (F12) for details.</p>'; document.body.appendChild(el); }
-
-window.__ultimateFpsLoaded__ = true;
 </script>
 </body>
 </html>
