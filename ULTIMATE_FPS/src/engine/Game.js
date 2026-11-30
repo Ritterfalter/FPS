@@ -325,7 +325,7 @@ export class Game {
       this._respawnPlayer();
     }
 
-    this.ui.update(dt, this.player, this.gameMode);
+    this.ui.update(dt, this.player, this.gameMode, this.mouseDown);
   }
 
   _updatePerf() {

@@ -17,6 +17,28 @@ export class Renderer {
     this.scene.background = new THREE.Color(0x5a8fb8); // sky
     this.scene.fog = new THREE.FogExp2(0x5a8fb8, 0.007);
 
+    // Lights — without them MeshStandardMaterial renders black
+    const ambient = new THREE.AmbientLight(0xffffff, 0.5);
+    this.scene.add(ambient);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+    dirLight.position.set(50, 80, 40);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 2048;
+    dirLight.shadow.mapSize.height = 2048;
+    dirLight.shadow.camera.near = 0.5;
+    dirLight.shadow.camera.far = 200;
+    dirLight.shadow.camera.left = -80;
+    dirLight.shadow.camera.right = 80;
+    dirLight.shadow.camera.top = 80;
+    dirLight.shadow.camera.bottom = -80;
+    this.scene.add(dirLight);
+
+    // Fill light from opposite side for softer shadows
+    const fill = new THREE.DirectionalLight(0xffffff, 0.35);
+    fill.position.set(-40, 30, -60);
+    this.scene.add(fill);
+
     // Perspective camera (FPS)
     this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     this.camera.position.set(0, 1.7, 0);

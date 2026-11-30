@@ -38,18 +38,67 @@ export class UI {
       #main-menu { pointer-events: auto; z-index: 9999; }
       #main-menu button, #main-menu input { pointer-events: auto; }
 
-      /* HUD crosshair */
-      #crosshair { position:absolute; top:50%; left:50%; width:20px; height:20px; transform:translate(-50%,-50%); pointer-events:none; z-index:20; }
-      #crosshair::before, #crosshair::after { content:''; position:absolute; background:#0f0; opacity:0.85; }
-      #crosshair::before { top:9px; left:0; width:20px; height:2px; }
-      #crosshair::after { top:0; left:9px; width:2px; height:20px; }
-      #crosshair.dot::before, #crosshair.dot::after { display:none; }
-      #crosshair.dot::before { content:''; position:absolute; top:9px; left:9px; width:2px; height:2px; background:#0f0; border-radius:50%; opacity:0.9; }
+      /* HUD crosshair - see detailed .crosshair rules below */
+      #crosshair { position:fixed; top:50%; left:50%; width:0; height:0; pointer-events:none; z-index:9999; transform:translate(-50%, -50%); }
 
       /* Hit marker */
       #hitmarker { position:absolute; top:50%; left:50%; width:30px; height:30px; transform:translate(-50%,-50%) scale(0); pointer-events:none; z-index:22; opacity:0; }
       #hitmarker::before, #hitmarker::after { content:''; position:absolute; background:#f00; width:22px; height:2px; top:14px; left:4px; opacity:0; }
       #hitmarker::after { transform:rotate(90deg); }
+
+      /* Crosshair */
+      #crosshair {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        width: 0;
+        height: 0;
+        pointer-events: none;
+        z-index: 9999;
+        --gap: 7px;
+        --length: 9px;
+        --thickness: 2px;
+        color: rgba(235, 239, 229, 0.9);
+        transform: translate(-50%, -50%);
+      }
+      .crosshair-line {
+        position: absolute;
+        background: currentColor;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        transition: transform 100ms ease, opacity 100ms ease;
+      }
+      .crosshair-line.top, .crosshair-line.bottom {
+        width: var(--thickness);
+        height: var(--length);
+        left: calc(var(--thickness) / -2);
+      }
+      .crosshair-line.top { bottom: var(--gap); }
+      .crosshair-line.bottom { top: var(--gap); }
+      .crosshair-line.left, .crosshair-line.right {
+        width: var(--length);
+        height: var(--thickness);
+        top: calc(var(--thickness) / -2);
+      }
+      .crosshair-line.left { right: var(--gap); }
+      .crosshair-line.right { left: var(--gap); }
+      .crosshair-dot {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: currentColor;
+        left: -1px;
+        top: -1px;
+      }
+      /* Sprinting */
+      #crosshair.sprinting { --gap: 13px; opacity: 0.7; }
+      /* Movement */
+      #crosshair.moving { --gap: 10px; }
+      /* Shooting feedback */
+      #crosshair.shooting { --gap: 14px; }
+      /* ADS */
+      #crosshair.ads { opacity: 0; }
+      /* Hit confirmation */
+      #crosshair.hit { color: #D8E0CC; }
 
       /* Ammo */
       #ammo { position:absolute; bottom:60px; right:40px; text-align:right; z-index:20; pointer-events:none; color:#E1E5DA; font-family: Arial, sans-serif; }
@@ -287,6 +336,13 @@ export class UI {
     // crosshair
     this.elements.crosshair = document.createElement('div');
     this.elements.crosshair.id = 'crosshair';
+    this.elements.crosshair.innerHTML = `
+      <div class="crosshair-line top"></div>
+      <div class="crosshair-line bottom"></div>
+      <div class="crosshair-line left"></div>
+      <div class="crosshair-line right"></div>
+      <div class="crosshair-dot"></div>
+    `;
     this.container.appendChild(this.elements.crosshair);
 
     // hitmarker
@@ -946,7 +1002,7 @@ export class UI {
 
   /* ---------- per-frame HUD updates ---------- */
 
-  update(dt, player, gameMode) {
+  update(dt, player, gameMode, mouseDown) {
     if (this.menuOpen || player.dead) {
       this.elements.death.style.display = player.dead ? 'flex' : 'none';
       if (player.dead) {
@@ -1060,18 +1116,35 @@ export class UI {
     this._renderNotifications();
 
     // Crosshair spread based on weapon spread / movement
-    this._updateCrosshair(player);
+    this._updateCrosshair(player, mouseDown);
   }
 
-  _updateCrosshair(player) {
-    let spread = 1;
-    if (player.activeWeapon) spread = 1 + (player.activeWeapon.spread || 0) * 40;
-    if (player.movement && !player.movement.grounded) spread *= 1.6;
+  _updateCrosshair(player, mouseDown) {
     const el = this.elements.crosshair;
-    el.style.width = (20 * spread) + 'px';
-    el.style.height = (20 * spread) + 'px';
-    el.style.top = '50%'; el.style.left = '50%';
-    el.style.transform = `translate(-50%,-50%)`;
+    if (!player || !player.activeWeapon) {
+      el.className = '';
+      return;
+    }
+    const m = player.movement;
+    const moving = m && m.move.length() > 0.1 && m.grounded;
+    const sprinting = m && m.sprinting;
+    const ads = this.game.aiming;
+    const shooting = mouseDown;
+
+    // class management for gap/opacity states
+    el.classList.toggle('sprinting', sprinting);
+    el.classList.toggle('moving', moving && !sprinting);
+    el.classList.toggle('shooting', shooting);
+    el.classList.toggle('ads', ads);
+    el.classList.remove('hit'); // cleared by hitmarker()
+
+    // dot size tweak for spread (subtle)
+    const dot = el.querySelector('.crosshair-dot');
+    if (dot) {
+      const spread = 1 + (player.activeWeapon.spread || 0) * 40;
+      dot.style.width = (2 * spread) + 'px';
+      dot.style.height = (2 * spread) + 'px';
+    }
   }
 
   drawMinimap(player, gameMode) {
