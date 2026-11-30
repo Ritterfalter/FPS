@@ -178,9 +178,9 @@ export class Game {
     this.state = GAME_STATE.PLAYING;
     this.paused = false;
     this.input.requestPointerLock();
-    try { this.audio.resume(); } catch (e) { /* will be resumed on focus click */ }
+    try { this.audio.resume(); } catch (e) { /* resumed on focus click */ }
     this.ui.showDeathScreen(false);
-    this.ui.showFocusOverlay(true);
+    this._startFocusOverlay();
     const goal = modeKey === 'conquest' ? 'Secure the city center' : modeKey === 'tdm' ? 'Eliminate the enemy team' : 'Training Ground';
     this.ui.setObjectiveText(goal);
   }
@@ -218,8 +218,49 @@ export class Game {
   _onFocusRequested() {
     // Hide focus overlay once the user has clicked to focus
     this.ui.showFocusOverlay(false);
+    this._dismissFocusOverlay();
     // Re-request pointer lock (may now work after user gesture)
     this.input.requestPointerLock();
+  }
+
+  _startFocusOverlay() {
+    // Simple, reliable click-to-start overlay independent of the UI system
+    if (this._focusOverlayEl) return;
+    const el = document.createElement('div');
+    el.id = 'start-overlay';
+    el.style.cssText = `
+      position:fixed; top:0; left:0; width:100%; height:100%;
+      background: rgba(8,12,20,0.9); z-index: 10000;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      color:#e8e8e8; font-family:'Rajdhani','Segoe UI',sans-serif;
+      text-transform:uppercase; cursor:pointer; pointer-events:auto;
+    `;
+    el.innerHTML = `
+      <div style="font-size:48px;font-weight:900;color:#ffcc00;margin-bottom:16px;text-shadow:0 0 40px rgba(255,204,0,0.4);">ULTIMATE FPS</div>
+      <div style="font-size:16px;color:#aaa;margin-bottom:32px;">Click to capture mouse and start</div>
+      <button id="start-btn" style="padding:14px 36px;font-size:18px;font-weight:800;letter-spacing:2px;background:rgba(40,50,70,0.85);color:#e8e8e8;border:1px solid #ffcc00;border-radius:4px;cursor:pointer;">CLICK TO START</button>
+      <div style="margin-top:30px;font-size:12px;color:#666;letter-spacing:1px;">WASD = Move  ·  Mouse = Look  ·  LMB = Fire  ·  R = Reload</div>
+    `;
+    const btn = el.querySelector('#start-btn');
+    const start = (e) => {
+      if (e) e.stopPropagation();
+      this.canvas.focus();
+      this.input.requestPointerLock();
+      try { this.audio.resume(); } catch (_) {}
+      this._dismissFocusOverlay();
+    };
+    btn.addEventListener('click', start);
+    el.addEventListener('click', start);
+    document.body.appendChild(el);
+    this._focusOverlayEl = el;
+  }
+
+  _dismissFocusOverlay() {
+    if (this._focusOverlayEl) {
+      this._focusOverlayEl.remove();
+      this._focusOverlayEl = null;
+    }
+    this.ui.showFocusOverlay(false);
   }
 
   /* ---------- input ---------- */
