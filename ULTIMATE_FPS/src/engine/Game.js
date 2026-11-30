@@ -63,6 +63,15 @@ export class Game {
     this._onResize = () => this.renderer.onResize();
     window.addEventListener('resize', this._onResize);
 
+    // Canvas click → focus + pointer lock (essential on Mac / file://)
+    this._onCanvasClick = () => {
+      this.canvas.focus();
+      this.input.requestPointerLock();
+    };
+    this.canvas.addEventListener('click', this._onCanvasClick);
+    this.canvas.tabIndex = 0;
+    this.canvas.style.outline = 'none';
+
     this.audio.init();
     this.save.init().then(() => this._initGame());
   }
@@ -341,6 +350,7 @@ export class Game {
 
   destroy() {
     window.removeEventListener('resize', this._onResize);
+    this.canvas.removeEventListener('click', this._onCanvasClick);
     this.input.destroy();
     this.player && this.player.destroy();
     this.audio.destroy();
