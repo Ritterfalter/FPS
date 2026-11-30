@@ -268,7 +268,7 @@ export class Movement {
     for (const c of colliders) {
       if (cx >= c.min.x - this.radius && cx <= c.max.x + this.radius &&
           cz >= c.min.z - this.radius && cz <= c.max.z + this.radius) {
-        const top = c.min.y;
+        const top = c.max.y;
         // ground surface must be below the feet, within fall range
         if (top < startY && startY - top <= maxFall) {
           const t = startY - top; // distance down to ground
