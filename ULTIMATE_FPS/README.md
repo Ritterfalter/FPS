@@ -28,7 +28,7 @@ A playable, single-player AI-driven first-person shooter built entirely with HTM
 Open `ULTIMATE_FPS/index.html` directly in a modern desktop browser (Chrome, Edge, Firefox).  
 All textures and sounds are generated procedurally, so no external files are required.
 
-> Some browsers restrict Web Audio / pointer lock on `file://`. If the game does not start or audio is silent, use Option 2.
+> Some browsers restrict Web Audio / pointer lock on `file://`. If the game does not start or audio is silent, use Option 2 or 3.
 
 ### Option 2: Local HTTP server (recommended)
 
@@ -44,6 +44,20 @@ python3 -m http.server 8080
 ```
 
 The game must be served over HTTP for pointer lock and Web Audio to work reliably.
+
+### Option 3: GitHub Pages (play online)
+
+The game is a single self-contained `index.html` — no external assets, no CORS issues. To host it on GitHub Pages:
+
+1. Create a new repository on GitHub (e.g. `ultimate-fps`).
+2. Upload all files from the `ULTIMATE_FPS` folder to the repository root.
+3. Go to **Settings → Pages** in your repository.
+4. Under **Build and deployment → Source**, select **Deploy from a branch**.
+5. Select branch `main` (or `master`) and folder `/ (root)`, then click **Save**.
+6. After a minute, your game is live at: `https://<your-username>.github.io/ultimate-fps/`
+
+Because GitHub Pages serves over HTTPS, pointer lock and Web Audio are fully enabled — no focus overlay workarounds needed. Just click **Play / AI Battle** → **Conquest** and start playing.
+
 
 ## Controls
 
