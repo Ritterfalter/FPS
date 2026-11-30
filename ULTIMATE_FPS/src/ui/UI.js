@@ -59,13 +59,84 @@ export class UI {
       /* Weapon name */
       #weapon-name { position:absolute; bottom:150px; right:40px; z-index:20; color:#cfcfcf; font-size:16px; letter-spacing:4px; text-transform:uppercase; text-shadow:0 2px 6px #000; opacity:0.85; }
 
+      /* Health HUD */
+      .health-hud {
+        position: absolute;
+        bottom: 38px;
+        left: 38px;
+        width: 220px;
+        padding: 8px 12px;
+        background: rgba(15, 19, 17, 0.38);
+        border-left: 2px solid rgba(205, 215, 198, 0.85);
+        color: #E1E5DA;
+        font-family: Arial, sans-serif;
+        backdrop-filter: blur(3px);
+        pointer-events: auto;
+      }
+      /* Header */
+      .health-header {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .health-icon {
+        font-size: 19px;
+        color: #D4DBCB;
+        font-weight: bold;
+      }
+      .health-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .health-title {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+      }
+      .health-subtitle {
+        font-size: 8px;
+        color: rgba(220,225,215,0.55);
+        letter-spacing: 1px;
+      }
       /* Health */
-      #health { position:absolute; bottom:60px; left:40px; z-index:20; color:#fff; font-size:30px; font-weight:800; text-shadow:0 2px 6px #000; }
-      #health-bar { position:absolute; bottom:110px; left:40px; width:220px; height:14px; background:#222; border:2px solid #000; z-index:20; overflow:hidden; }
-      #health-fill { height:100%; width:100%; background:#0f0; transition:width 0.15s, background-color 0.2s; }
-      #health-label { position:absolute; bottom:126px; left:40px; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#aaa; z-index:20; }
-      #armor-bar { position:absolute; bottom:130px; left:40px; width:220px; height:7px; background:#1a1a2e; border:1px solid #444; z-index:19; overflow:hidden; }
-      #armor-fill { height:100%; width:0%; background:#4a90e2; }
+      .health-value {
+        display: flex;
+        align-items: baseline;
+        gap: 5px;
+        margin-top: 9px;
+      }
+      #health-number {
+        font-size: 27px;
+        font-weight: 600;
+        letter-spacing: -1px;
+      }
+      .health-max {
+        font-size: 10px;
+        color: rgba(220,225,215,0.55);
+      }
+      /* Bar */
+      .health-bar {
+        height: 4px;
+        margin-top: 7px;
+        background: rgba(220,225,215,0.17);
+        overflow: hidden;
+      }
+      .health-fill {
+        height: 100%;
+        width: 100%;
+        background: #C8D1BC;
+        transition: width 250ms ease;
+      }
+      /* Footer */
+      .health-footer {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 7px;
+        font-size: 8px;
+        letter-spacing: 0.8px;
+        color: rgba(220,225,215,0.55);
+      }
 
       /* Compass */
       #compass { position:absolute; top:12px; left:50%; transform:translateX(-50%); width:300px; height:20px; border-top:2px solid #fff; z-index:20; pointer-events:none; }
@@ -141,30 +212,31 @@ export class UI {
     this.elements.weaponName.textContent = 'M4A1 CARBINE';
     this.container.appendChild(this.elements.weaponName);
 
-    // health
-    this.elements.health = document.createElement('div');
-    this.elements.health.id = 'health';
-    this.elements.health.textContent = '100';
-    this.container.appendChild(this.elements.health);
-
-    this.elements.healthBar = document.createElement('div');
-    this.elements.healthBar.id = 'health-bar';
-    this.elements.healthFill = document.createElement('div');
-    this.elements.healthFill.id = 'health-fill';
-    this.elements.healthBar.appendChild(this.elements.healthFill);
-    this.container.appendChild(this.elements.healthBar);
-
-    this.elements.armorBar = document.createElement('div');
-    this.elements.armorBar.id = 'armor-bar';
-    this.elements.armorFill = document.createElement('div');
-    this.elements.armorFill.id = 'armor-fill';
-    this.elements.armorBar.appendChild(this.elements.armorFill);
-    this.container.appendChild(this.elements.armorBar);
-
-    this.elements.healthLabel = document.createElement('div');
-    this.elements.healthLabel.id = 'health-label';
-    this.elements.healthLabel.textContent = 'HEALTH';
-    this.container.appendChild(this.elements.healthLabel);
+    // health HUD
+    this.elements.healthHud = document.createElement('div');
+    this.elements.healthHud.id = 'health-hud';
+    this.elements.healthHud.className = 'health-hud';
+    this.elements.healthHud.innerHTML = `
+      <div class="health-header">
+        <div class="health-icon">&#10084;</div>
+        <div class="health-info">
+          <div class="health-title">VITALS</div>
+          <div class="health-subtitle">BODY CONDITION</div>
+        </div>
+      </div>
+      <div class="health-value">
+        <div id="health-number">100</div>
+        <div class="health-max">/ 100</div>
+      </div>
+      <div class="health-bar">
+        <div class="health-fill" id="health-fill"></div>
+      </div>
+      <div class="health-footer">
+        <div id="health-status">NOMINAL</div>
+        <div id="armor-value">ARM 0</div>
+      </div>
+    `;
+    this.container.appendChild(this.elements.healthHud);
 
     // compass
     this.elements.compass = document.createElement('div');
@@ -734,7 +806,7 @@ export class UI {
     this.menu.style.display = open ? 'flex' : 'none';
     this.elements.crosshair.style.display = open ? 'none' : '';
     this.elements.ammo.style.display = open ? 'none' : '';
-    this.elements.health.style.display = open ? 'none' : '';
+    this.elements.healthHud.style.display = open ? 'none' : '';
     this.elements.compass.style.display = open ? 'none' : '';
     this.elements.minimap.style.display = open ? 'none' : '';
     this.elements.capturePanel.style.display = open ? 'none' : '';
@@ -771,10 +843,26 @@ export class UI {
     }
 
     // Health / armor
-    this.elements.health.textContent = Math.floor(player.health);
-    this.elements.healthFill.style.width = (player.health / player.maxHealth * 100) + '%';
-    this.elements.healthFill.style.background = player.health > 30 ? '#0f0' : '#f00';
-    this.elements.armorFill.style.width = (player.armor / player.maxArmor * 100) + '%';
+    const hp = Math.floor(player.health);
+    const maxHp = Math.floor(player.maxHealth);
+    const arm = Math.floor(player.armor);
+    const pct = maxHp > 0 ? (hp / maxHp * 100) : 0;
+
+    const numEl = document.getElementById('health-number');
+    if (numEl) numEl.textContent = hp;
+    const maxEl = document.querySelector('.health-max');
+    if (maxEl) maxEl.textContent = '/' + maxHp;
+    const fillEl = document.getElementById('health-fill');
+    if (fillEl) {
+      fillEl.style.width = pct + '%';
+      fillEl.style.background = hp > 30 ? '#C8D1BC' : (hp > 15 ? '#E8C39A' : '#F28B82');
+    }
+    const statusEl = document.getElementById('health-status');
+    if (statusEl) {
+      statusEl.textContent = hp > 70 ? 'NOMINAL' : (hp > 35 ? 'WOUNDED' : 'CRITICAL');
+    }
+    const armorEl = document.getElementById('armor-value');
+    if (armorEl) armorEl.textContent = 'ARM ' + arm;
 
     // Hit marker flash
     if (this.hitMarker > 0) {
