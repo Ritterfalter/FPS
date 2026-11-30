@@ -656,22 +656,16 @@ class ChessGame {
   }
 
   san(move) {
-    const pc = this.board[move.from];
-    const t = pieceType(pc);
-    const color = pieceColor(pc);
-    const captured = this.board[move.to];
+    const t = pieceType(move.piece);
     let s = '';
     if (t !== PAWN) s += PIECE_CHARS[t].toUpperCase();
     if (move.castle) return move.castle === 'K' ? 'O-O' : 'O-O-O';
-    if (captured !== 0 || move.enPassant) {
+    if (move.captured !== 0 || move.enPassant) {
       if (t === PAWN) s += FILES[this.fileOf(move.from)];
       s += 'x';
     }
     s += sqName(this.fileOf(move.to), this.rankOf(move.to));
     if (move.promotion !== null) s += '=' + PIECE_CHARS[move.promotion].toUpperCase();
-    // check/checkmate
-    // we need to simulate to know, but for display we'll mark check if opponent in check after move
-    // We'll compute after applying
     return s;
   }
 

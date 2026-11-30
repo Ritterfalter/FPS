@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ULTIMATE FPS - local development server launcher
+# Chess - local development server launcher
 # Serves the game on http://localhost:8080
 
 cd "$(dirname "$0")"
