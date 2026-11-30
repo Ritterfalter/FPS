@@ -33,9 +33,9 @@ export class UI {
       * { box-sizing: border-box; }
       body { margin:0; overflow:hidden; background:#000; font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif; }
       #game-canvas { position:absolute; top:0; left:0; width:100%; height:100%; display:block; z-index:1; }
-      #ui-layer { position:absolute; top:0; left:0; width:100%; height:100%; z-index:10; pointer-events:none; font-family: 'Rajdhani', 'Segoe UI', sans-serif; }
-      #ui-layer * { pointer-events:none; }
-      #main-menu { pointer-events: auto; }
+      #ui-layer { position:absolute; top:0; left:0; width:100%; height:100%; z-index:10; font-family: 'Rajdhani', 'Segoe UI', sans-serif; }
+      /* individual HUD elements set pointer-events:none below; menu must remain clickable */
+      #main-menu { pointer-events: auto; z-index: 9999; }
       #main-menu button, #main-menu input { pointer-events: auto; }
 
       /* HUD crosshair */
