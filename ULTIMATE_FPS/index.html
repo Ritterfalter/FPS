@@ -56862,6 +56862,43 @@ class UI {
       /* Hit damage indicator */
       #damage-indicator { position:absolute; top:50%; left:50%; width:100px; height:100px; transform:translate(-50%,-50%); z-index:18; pointer-events:none; opacity:0; }
       #damage-indicator .wedge { position:absolute; width:0; height:0; border-style: solid; opacity:0.5; }
+
+      /* Focus overlay */
+      #focus-overlay {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(8, 12, 20, 0.85);
+        z-index: 200;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #e8e8e8;
+        font-family: 'Rajdhani','Segoe UI',sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        cursor: pointer;
+        pointer-events: auto;
+      }
+      #focus-overlay.visible { display: flex; }
+      #focus-overlay h1 {
+        font-size: 42px; font-weight: 900; color: #ffcc00;
+        margin: 0 0 12px 0; text-shadow: 0 0 30px rgba(255,204,0,0.3);
+      }
+      #focus-overlay p {
+        font-size: 16px; color: #aaa; margin: 0 0 24px 0;
+      }
+      #focus-btn {
+        padding: 14px 32px; font-size: 18px; font-weight: 800;
+        letter-spacing: 2px; background: rgba(40,50,70,0.8);
+        color: #e8e8e8; border: 1px solid #ffcc00;
+        border-top: 1px solid #5a6a8a; border-radius: 4px;
+        cursor: pointer;
+      }
+      #focus-btn:hover { background: rgba(60,75,105,0.95); border-color: #fff; }
+      #focus-hint {
+        margin-top: 30px; font-size: 12px; color: #666; letter-spacing: 1px;
+      }
     `;
     document.head.appendChild(style);
   }
@@ -56870,6 +56907,23 @@ class UI {
     this.container = document.createElement('div');
     this.container.id = 'ui-layer';
     document.body.appendChild(this.container);
+
+    // focus overlay (appears when game needs focus / pointer lock)
+    this.elements.focusOverlay = document.createElement('div');
+    this.elements.focusOverlay.id = 'focus-overlay';
+    this.elements.focusOverlay.innerHTML = `
+      <h1>FOCUS GAME</h1>
+      <p>Click to capture mouse and enable controls</p>
+      <button id="focus-btn">CLICK TO START</button>
+      <div id="focus-hint">WASD = Move  ·  Mouse = Look  ·  LMB = Fire  ·  R = Reload</div>
+    `;
+    this.container.appendChild(this.elements.focusOverlay);
+    this.elements.focusBtn = this.elements.focusOverlay.querySelector('#focus-btn');
+    this.elements.focusBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this._requestFocus();
+    });
+    this.elements.focusOverlay.addEventListener('click', () => this._requestFocus());
 
     // crosshair
     this.elements.crosshair = document.createElement('div');
@@ -57503,6 +57557,28 @@ class UI {
         else this.showMenu(true);
       }
     });
+  }
+
+  _requestFocus() {
+    // Focus window and canvas so keyboard/mouse events are received
+    window.focus();
+    this.game.canvas.focus();
+    // Try pointer lock (works on http/https; on file:// we still enable input via delta tracking)
+    this.game.input.requestPointerLock();
+    // Resume audio context if suspended
+    this.game.audio.resume();
+    // Hide overlay
+    this.elements.focusOverlay.classList.remove('visible');
+    // Notify game that focus was requested
+    this.game._onFocusRequested();
+  }
+
+  showFocusOverlay(show) {
+    if (show) {
+      this.elements.focusOverlay.classList.add('visible');
+    } else {
+      this.elements.focusOverlay.classList.remove('visible');
+    }
   }
 
   showMenu(open) {
@@ -58342,6 +58418,14 @@ class Game {
     this.canvas.tabIndex = 0;
     this.canvas.style.outline = 'none';
 
+    // Hide focus overlay when pointer lock is acquired
+    this._onPointerLockChange = () => {
+      if (document.pointerLockElement === this.canvas) {
+        this.ui.showFocusOverlay(false);
+      }
+    };
+    document.addEventListener('pointerlockchange', this._onPointerLockChange);
+
     this.audio.init();
     this.save.init().then(() => this._initGame());
   }
@@ -58442,6 +58526,7 @@ class Game {
     this.input.requestPointerLock();
     this.audio.resume();
     this.ui.showDeathScreen(false);
+    this.ui.showFocusOverlay(true);
     const goal = modeKey === 'conquest' ? 'Secure the city center' : modeKey === 'tdm' ? 'Eliminate the enemy team' : 'Training Ground';
     this.ui.setObjectiveText(goal);
   }
@@ -58474,6 +58559,13 @@ class Game {
     } else if (type === 'info') {
       this.ui.setObjectiveText(msg.replace(/_/g, ' ').toUpperCase());
     }
+  }
+
+  _onFocusRequested() {
+    // Hide focus overlay once the user has clicked to focus
+    this.ui.showFocusOverlay(false);
+    // Re-request pointer lock (may now work after user gesture)
+    this.input.requestPointerLock();
   }
 
   /* ---------- input ---------- */
@@ -58621,6 +58713,7 @@ class Game {
   destroy() {
     window.removeEventListener('resize', this._onResize);
     this.canvas.removeEventListener('click', this._onCanvasClick);
+    document.removeEventListener('pointerlockchange', this._onPointerLockChange);
     this.input.destroy();
     this.player && this.player.destroy();
     this.audio.destroy();

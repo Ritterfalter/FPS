@@ -72,6 +72,14 @@ export class Game {
     this.canvas.tabIndex = 0;
     this.canvas.style.outline = 'none';
 
+    // Hide focus overlay when pointer lock is acquired
+    this._onPointerLockChange = () => {
+      if (document.pointerLockElement === this.canvas) {
+        this.ui.showFocusOverlay(false);
+      }
+    };
+    document.addEventListener('pointerlockchange', this._onPointerLockChange);
+
     this.audio.init();
     this.save.init().then(() => this._initGame());
   }
@@ -172,6 +180,7 @@ export class Game {
     this.input.requestPointerLock();
     this.audio.resume();
     this.ui.showDeathScreen(false);
+    this.ui.showFocusOverlay(true);
     const goal = modeKey === 'conquest' ? 'Secure the city center' : modeKey === 'tdm' ? 'Eliminate the enemy team' : 'Training Ground';
     this.ui.setObjectiveText(goal);
   }
@@ -204,6 +213,13 @@ export class Game {
     } else if (type === 'info') {
       this.ui.setObjectiveText(msg.replace(/_/g, ' ').toUpperCase());
     }
+  }
+
+  _onFocusRequested() {
+    // Hide focus overlay once the user has clicked to focus
+    this.ui.showFocusOverlay(false);
+    // Re-request pointer lock (may now work after user gesture)
+    this.input.requestPointerLock();
   }
 
   /* ---------- input ---------- */
@@ -351,6 +367,7 @@ export class Game {
   destroy() {
     window.removeEventListener('resize', this._onResize);
     this.canvas.removeEventListener('click', this._onCanvasClick);
+    document.removeEventListener('pointerlockchange', this._onPointerLockChange);
     this.input.destroy();
     this.player && this.player.destroy();
     this.audio.destroy();
