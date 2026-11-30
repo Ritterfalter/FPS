@@ -56568,9 +56568,13 @@ class UI {
       #hitmarker::after { transform:rotate(90deg); }
 
       /* Ammo */
-      #ammo { position:absolute; bottom:60px; right:40px; text-align:right; z-index:20; pointer-events:none; color:#fff; font-size:42px; font-weight:800; letter-spacing:2px; text-shadow:0 2px 4px #000; text-transform:uppercase; }
-      #ammo .mag { color:#0f0; }
+      #ammo { position:absolute; bottom:60px; right:40px; text-align:right; z-index:20; pointer-events:none; color:#E1E5DA; font-family: Arial, sans-serif; }
       #ammo .reserve { font-size:18px; opacity:0.7; font-weight:600; margin-top:2px; }
+      #ammo-label { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#888; margin-bottom:6px; }
+      .ammo-bar { display:flex; gap:2px; margin-top:6px; }
+      .ammo-segment { width:6px; height:14px; background:rgba(220,225,215,0.17); border-radius:1px; }
+      .ammo-segment.active { background:#C8D1BC; box-shadow:0 0 6px rgba(200,209,188,0.6); }
+      .ammo-segment.empty { background:rgba(220,225,215,0.08); }
 
       /* Weapon name */
       #weapon-name { position:absolute; bottom:150px; right:40px; z-index:20; color:#cfcfcf; font-size:16px; letter-spacing:4px; text-transform:uppercase; text-shadow:0 2px 6px #000; opacity:0.85; }
@@ -56720,7 +56724,13 @@ class UI {
     // ammo
     this.elements.ammo = document.createElement('div');
     this.elements.ammo.id = 'ammo';
-    this.elements.ammo.innerHTML = '<span class="mag">30</span><div class="reserve">90</div>';
+    this.elements.ammo.innerHTML = `
+      <div id="ammo-label">AMMO</div>
+      <div id="ammo-current" style="font-size:27px; font-weight:600; letter-spacing:-1px;">30</div>
+      <div id="ammo-reserve" style="font-size:18px; opacity:0.7; font-weight:600; margin-top:2px;">120</div>
+      <div id="ammo-total" style="font-size:10px; color:rgba(220,225,215,0.55); letter-spacing:1px; margin-top:2px;">150 ROUNDS</div>
+      <div class="ammo-bar" id="ammo-bar"></div>
+    `;
     this.container.appendChild(this.elements.ammo);
 
     this.elements.weaponName = document.createElement('div');
@@ -57347,15 +57357,30 @@ class UI {
 
     // Ammo
     const ammo = player.activeWeapon ? player.activeWeapon.getAmmo() : null;
+    const magEl = document.getElementById('ammo-current');
+    const resEl = document.getElementById('ammo-reserve');
+    const totEl = document.getElementById('ammo-total');
+    const barEl = document.getElementById('ammo-bar');
     if (ammo) {
-      this.elements.ammo.querySelector('.mag').textContent = ammo.mag;
-      this.elements.ammo.querySelector('.reserve').textContent = ammo.reserve;
+      const magSize = ammo.melee ? 0 : (player.activeWeapon.def ? player.activeWeapon.def.magSize : 30);
+      magEl.textContent = ammo.mag;
+      resEl.textContent = ammo.reserve;
+      totEl.textContent = (ammo.mag + ammo.reserve) + ' ROUNDS';
       this.elements.ammo.style.opacity = ammo.reloading ? '0.5' : '1';
+      // rebuild segment bar to match mag size / current count
+      barEl.innerHTML = '';
+      for (let i = 0; i < magSize; i++) {
+        const seg = document.createElement('div');
+        seg.className = 'ammo-segment';
+        seg.classList.add(i < ammo.mag ? 'active' : 'empty');
+        barEl.appendChild(seg);
+      }
       const wname = (player.activeWeapon.name || 'WEAPON').toUpperCase();
       this.elements.weaponName.textContent = wname + (ammo.reloading ? '  [RELOADING]' : '');
     } else {
       this.elements.ammo.style.opacity = '0.3';
       this.elements.weaponName.textContent = '';
+      barEl.innerHTML = '';
     }
 
     // Health / armor
