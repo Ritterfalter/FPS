@@ -7,7 +7,7 @@ export class Input {
     this.element = element;
 
     this.keys = {};
-    this.mouse = { x: 0, y: 0, dx: 0, dy: 0, locked: false };
+    this.mouse = { x: 0, y: 0, dx: 0, dy: 0, locked: false, px: 0, py: 0 };
     this.pointerLocked = false;
 
     this._onKeyDown = (e) => { this.keys[e.code] = true; };
@@ -15,6 +15,11 @@ export class Input {
     this._onMouseMove = (e) => {
       this.mouse.x = e.clientX;
       this.mouse.y = e.clientY;
+      // Always accumulate delta so look works even when pointer lock is unavailable (e.g. file://).
+      this.mouse.dx += e.clientX - this.mouse.px;
+      this.mouse.dy += e.clientY - this.mouse.py;
+      this.mouse.px = e.clientX;
+      this.mouse.py = e.clientY;
       if (this.pointerLocked) {
         this.mouse.dx += e.movementX;
         this.mouse.dy += e.movementY;

@@ -104,6 +104,7 @@ export class Game {
     this.world.load(mapData);
 
     const spawn = this._pickSpawn('A', mapData);
+    spawn.y = 32; // start above the map, fall onto the ground
     this.player = new Player(this.world, this.audio);
     this.player.scene = this.renderer.scene;
 

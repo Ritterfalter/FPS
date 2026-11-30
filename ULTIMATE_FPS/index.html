@@ -53150,7 +53150,7 @@ class Input {
     this.element = element;
 
     this.keys = {};
-    this.mouse = { x: 0, y: 0, dx: 0, dy: 0, locked: false };
+    this.mouse = { x: 0, y: 0, dx: 0, dy: 0, locked: false, px: 0, py: 0 };
     this.pointerLocked = false;
 
     this._onKeyDown = (e) => { this.keys[e.code] = true; };
@@ -53158,6 +53158,11 @@ class Input {
     this._onMouseMove = (e) => {
       this.mouse.x = e.clientX;
       this.mouse.y = e.clientY;
+      // Always accumulate delta so look works even when pointer lock is unavailable (e.g. file://).
+      this.mouse.dx += e.clientX - this.mouse.px;
+      this.mouse.dy += e.clientY - this.mouse.py;
+      this.mouse.px = e.clientX;
+      this.mouse.py = e.clientY;
       if (this.pointerLocked) {
         this.mouse.dx += e.movementX;
         this.mouse.dy += e.movementY;
@@ -53784,16 +53789,12 @@ class Movement {
 
     // Step 2: vertical movement + ground detection
     const nextY = this.position.y + this.velocity.y * dt;
-    // Check standing on ground: cast a small box downward
     const footY = this.position.y + 0.02;
-    const standBox = { min: new THREE.Vector3(this.position.x - halfR, footY - 0.05, this.position.z - halfR),
-                       max: new THREE.Vector3(this.position.x + halfR, footY + 0.02, this.position.z + halfR) };
     const hit = this._rayDown(footY, colliders);
 
-    if (this.velocity.y <= 0 && hit && hit.t <= 0.45) {
-      // Snap to ground
-      const groundY = footY + hit.t;
-      this.position.y = groundY;
+    if (this.velocity.y <= 0 && hit) {
+      // Snap onto the nearest ground surface below the feet
+      this.position.y = hit.top - 0.02;
       this.velocity.y = 0;
       this.grounded = true;
       this.groundNormal.copy(hit.normal);
@@ -53818,19 +53819,21 @@ class Movement {
   }
 
   _rayDown(startY, colliders) {
-    // Find nearest collider top surface directly below (simplified AABB check)
+    // Find the nearest collider top surface directly below the player's feet.
+    // Works from any spawn height (unlike the previous short-range check).
     let best = null;
     const cx = this.position.x;
     const cz = this.position.z;
+    const maxFall = 80; // detect ground up to 80 units below
     for (const c of colliders) {
       if (cx >= c.min.x - this.radius && cx <= c.max.x + this.radius &&
           cz >= c.min.z - this.radius && cz <= c.max.z + this.radius) {
-        // candidate top surface
         const top = c.min.y;
-        const t = top - startY; // distance down to top
-        if (t >= -0.05 && t <= 0.6) {
+        // ground surface must be below the feet, within fall range
+        if (top < startY && startY - top <= maxFall) {
+          const t = startY - top; // distance down to ground
           if (!best || t < best.t) {
-            best = { t, normal: new THREE.Vector3(0, 1, 0) };
+            best = { t, top, normal: new THREE.Vector3(0, 1, 0) };
           }
         }
       }
@@ -58024,6 +58027,7 @@ class Game {
     this.world.load(mapData);
 
     const spawn = this._pickSpawn('A', mapData);
+    spawn.y = 32; // start above the map, fall onto the ground
     this.player = new Player(this.world, this.audio);
     this.player.scene = this.renderer.scene;
 

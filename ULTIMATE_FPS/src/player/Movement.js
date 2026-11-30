@@ -229,16 +229,12 @@ export class Movement {
 
     // Step 2: vertical movement + ground detection
     const nextY = this.position.y + this.velocity.y * dt;
-    // Check standing on ground: cast a small box downward
     const footY = this.position.y + 0.02;
-    const standBox = { min: new THREE.Vector3(this.position.x - halfR, footY - 0.05, this.position.z - halfR),
-                       max: new THREE.Vector3(this.position.x + halfR, footY + 0.02, this.position.z + halfR) };
     const hit = this._rayDown(footY, colliders);
 
-    if (this.velocity.y <= 0 && hit && hit.t <= 0.45) {
-      // Snap to ground
-      const groundY = footY + hit.t;
-      this.position.y = groundY;
+    if (this.velocity.y <= 0 && hit) {
+      // Snap onto the nearest ground surface below the feet
+      this.position.y = hit.top - 0.02;
       this.velocity.y = 0;
       this.grounded = true;
       this.groundNormal.copy(hit.normal);
@@ -263,19 +259,21 @@ export class Movement {
   }
 
   _rayDown(startY, colliders) {
-    // Find nearest collider top surface directly below (simplified AABB check)
+    // Find the nearest collider top surface directly below the player's feet.
+    // Works from any spawn height (unlike the previous short-range check).
     let best = null;
     const cx = this.position.x;
     const cz = this.position.z;
+    const maxFall = 80; // detect ground up to 80 units below
     for (const c of colliders) {
       if (cx >= c.min.x - this.radius && cx <= c.max.x + this.radius &&
           cz >= c.min.z - this.radius && cz <= c.max.z + this.radius) {
-        // candidate top surface
         const top = c.min.y;
-        const t = top - startY; // distance down to top
-        if (t >= -0.05 && t <= 0.6) {
+        // ground surface must be below the feet, within fall range
+        if (top < startY && startY - top <= maxFall) {
+          const t = startY - top; // distance down to ground
           if (!best || t < best.t) {
-            best = { t, normal: new THREE.Vector3(0, 1, 0) };
+            best = { t, top, normal: new THREE.Vector3(0, 1, 0) };
           }
         }
       }
